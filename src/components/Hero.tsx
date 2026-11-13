@@ -1,13 +1,16 @@
 import {ArrowRight} from 'lucide-react';
 import {SITE_DATA} from '@/src/data/content';
 import {ResilientImage} from '@/src/components/ResilientImage';
+import {PresentationVideo} from '@/src/components/PresentationVideo';
 
 export function Hero() {
   const photo = SITE_DATA.photos.devanture;
 
   return (
-    <section id="haut" className="pt-10 pb-14 lg:pt-16 lg:pb-20 border-b border-[#E3DFD7]">
+    <section id="haut" className="pt-8 pb-14 lg:pt-10 lg:pb-20 border-b border-[#E3DFD7]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <PresentationVideo />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Editorial proposition */}
           <div className="lg:col-span-6 flex flex-col justify-center">

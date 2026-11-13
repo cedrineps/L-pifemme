@@ -213,6 +213,35 @@ export const SITE_DATA = {
     tarifsInfo:
       'Les prestations et tarifs détaillés sont précisés lors de votre diagnostic gratuit ou à l’accueil de l’institut.',
   },
+  faq: {
+    titre: 'Questions fréquentes',
+    intro:
+      'Des réponses claires sur les peaux sensibles, le choix des produits et le moment où adapter votre routine.',
+    items: [
+      {
+        id: 'allergies',
+        numero: '01',
+        question: 'Je suis allergique à beaucoup de produits, quelles alternatives ?',
+        reponse:
+          'Lors du diagnostic gratuit, nous passons en revue vos réactions passées et la composition de votre routine actuelle afin d’écarter les ingrédients ou parfums susceptibles d’irriter votre peau. Nous privilégions des formules courtes, douces et ciblées sur l’essentiel, avec des gestes simples et respectueux de la barrière cutanée. En cas d’allergies sévères ou de réactions persistantes, nous vous orientons vers un dermatologue ou un médecin.',
+      },
+      {
+        id: 'plus-value',
+        numero: '02',
+        question:
+          'Quelle plus value de votre produit comparé aux autres du commerce ?',
+        reponse:
+          'La différence réside dans l’accompagnement autant que dans la formule : dans le commerce, on choisit souvent un soin isolé sans savoir s’il répond à l’état réel de sa peau ce jour-là. Chez L’épifemme, chaque produit est sélectionné à la suite d’un diagnostic gratuit tenant compte de votre type de peau et de votre moment de vie (cycle, grossesse, acné adulte, ménopause), puis réajusté gratuitement au fil des suivis, sans aucune obligation d’achat.',
+      },
+      {
+        id: 'changement-produits',
+        numero: '03',
+        question: 'Quand savoir que mes produits ne me conviennent plus ?',
+        reponse:
+          'Des tiraillements après le nettoyage, des rougeurs inhabituelles, une peau qui brille plus vite ou au contraire reste inconfortable en fin de journée sont des signaux courants. Comme votre peau change avec les saisons, le cycle, le stress, une grossesse ou les variations hormonales, une routine efficace hier peut devenir inadaptée aujourd’hui. Dès que vous ressentez ce décalage, un diagnostic de suivi offert permet de faire le point et d’ajuster vos soins.',
+      },
+    ],
+  },
   venir: {
     titre: 'Nous trouver',
     texte: "L'épifemme vous accueille à Serris, cours du Danube.",

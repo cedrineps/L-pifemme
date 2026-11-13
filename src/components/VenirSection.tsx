@@ -100,7 +100,7 @@ export function VenirSection({selectedMoment, selectedSoin}: VenirSectionProps) 
   };
 
   return (
-    <section id="venir" className="py-16 lg:py-24 bg-[#F1EFEA] border-b border-[#E3DFD7]">
+    <section id="venir" className="py-16 lg:py-24 bg-[#FAF9F6] border-b border-[#E3DFD7]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left column: Serris location & direct contact */}
@@ -186,7 +186,7 @@ export function VenirSection({selectedMoment, selectedSoin}: VenirSectionProps) 
                 href={SITE_DATA.venir.carte.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#1E1D1B] border border-[#E3DFD7] bg-[#FAF9F6] rounded-md hover:border-[#2E4235] hover:text-[#2E4235] transition-colors duration-150 whitespace-nowrap min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#1E1D1B] border border-[#E3DFD7] bg-[#F1EFEA] rounded-md hover:border-[#2E4235] hover:text-[#2E4235] transition-colors duration-150 whitespace-nowrap min-h-[44px]"
               >
                 <span>{SITE_DATA.venir.carte.label}</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -195,7 +195,7 @@ export function VenirSection({selectedMoment, selectedSoin}: VenirSectionProps) 
           </div>
 
           {/* Right column: Booking request form */}
-          <div className="lg:col-span-7 bg-[#FAF9F6] border border-[#E3DFD7] rounded-lg p-6 sm:p-8 lg:p-10">
+          <div className="lg:col-span-7 bg-[#F1EFEA] border border-[#E3DFD7] rounded-lg p-6 sm:p-8 lg:p-10">
             <h3 className="font-display text-2xl sm:text-3xl font-medium text-[#1E1D1B]">
               {SITE_DATA.venir.rdvTitre}
             </h3>
@@ -236,7 +236,7 @@ export function VenirSection({selectedMoment, selectedSoin}: VenirSectionProps) 
                   </div>
                 </div>
 
-                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-md bg-[#F1EFEA] border border-[#E3DFD7] text-sm">
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-md bg-[#FAF9F6] border border-[#E3DFD7] text-sm">
                   <div>
                     <dt className="text-xs text-[#5C5852]">Coordonnées</dt>
                     <dd className="mt-0.5 font-medium text-[#1E1D1B]">

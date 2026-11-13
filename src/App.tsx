@@ -10,6 +10,7 @@ import {ParcoursSection} from '@/src/components/ParcoursSection';
 import {DiagnosticSection} from '@/src/components/DiagnosticSection';
 import {InstitutSection} from '@/src/components/InstitutSection';
 import {SoinsSection} from '@/src/components/SoinsSection';
+import {FaqSection} from '@/src/components/FaqSection';
 import {VenirSection} from '@/src/components/VenirSection';
 import {Footer} from '@/src/components/Footer';
 
@@ -40,6 +41,7 @@ export default function App() {
             setSoinSelection({titre, seq: Date.now()})
           }
         />
+        <FaqSection />
         <VenirSection
           selectedMoment={momentSelection}
           selectedSoin={soinSelection}
