@@ -115,7 +115,7 @@ export function VenirSection({
   };
 
   return (
-    <section id="venir" className="py-16 lg:py-24 bg-[#F1EFEA] border-b border-[#E3DFD7]">
+    <section id="venir" className="py-16 lg:py-24 bg-[#FAF9F6] border-b border-[#E3DFD7]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left column: Serris location & direct contact */}
@@ -220,7 +220,7 @@ export function VenirSection({
           </div>
 
           {/* Right column: Booking request form */}
-          <div className="lg:col-span-7 bg-[#FAF9F6] border border-[#E3DFD7] rounded-lg p-6 sm:p-8 lg:p-10">
+          <div className="lg:col-span-7 bg-[#F1EFEA]/65 border border-[#E3DFD7] rounded-lg p-6 sm:p-8 lg:p-10">
             <h3 className="font-display text-2xl sm:text-3xl font-medium text-[#1E1D1B]">
               {SITE_DATA.venir.rdvTitre}
             </h3>

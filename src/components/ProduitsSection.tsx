@@ -263,14 +263,17 @@ export function ProduitsSection({
             aria-live="polite"
             className="mt-5 bg-[#FAF9F6] border border-[#E3DFD7] rounded-lg overflow-hidden"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-6 p-4 sm:p-6 bg-[#F1EFEA]/50 flex">
-                <ResilientImage
-                  src={current.image}
-                  alt={current.alt}
-                  className="w-full h-full"
-                  imgClassName="aspect-[4/3]"
-                />
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[472px]">
+              <div className="lg:col-span-6 p-4 sm:p-6 bg-[#F1EFEA]/50 flex items-center justify-center">
+                <div className="w-full aspect-[4/3]">
+                  <ResilientImage
+                    key={current.id}
+                    src={current.image}
+                    alt={current.alt}
+                    className="w-full h-full"
+                    imgClassName="w-full h-full object-cover object-center"
+                  />
+                </div>
               </div>
 
               <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">

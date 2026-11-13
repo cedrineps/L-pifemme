@@ -56,6 +56,17 @@ export interface PhotoAsset {
   legende: string;
 }
 
+export interface AvisItem {
+  id: string;
+  numero: string;
+  autrice: string;
+  profil: string;
+  date: string;
+  note: number;
+  titre: string;
+  temoignage: string;
+}
+
 export const SITE_DATA = {
   site: {
     nom: "L'épifemme",
@@ -78,6 +89,7 @@ export const SITE_DATA = {
     {label: 'Les soins', ancre: 'soins'},
     {label: 'Produits', ancre: 'produits'},
     {label: 'FAQ', ancre: 'faq'},
+    {label: 'Avis', ancre: 'avis'},
   ] as NavItem[],
   navCta: {
     label: 'Prendre rendez-vous',
@@ -413,6 +425,46 @@ export const SITE_DATA = {
           'Oui. L’ensemble de nos huiles, crèmes et compléments alimentaires, ainsi que tous nos protocoles en cabine et à domicile, sont créés sous la supervision d’une équipe médicale. Chaque formule et chaque protocole font l’objet de tests rigoureux de tolérance et de sécurité — strictement sans essais sur les animaux, conformément à nos engagements Vegan et PETA — et ne sont délivrés qu’à l’issue de votre consultation préalable.',
       },
     ],
+  },
+  avis: {
+    titre: 'Avis de nos clientes',
+    intro:
+      'Trois retours d’expérience à des moments de vie différents, après un diagnostic gratuit et un accompagnement adapté à chaque peau.',
+    liste: [
+      {
+        id: 'avis-camille',
+        numero: '01',
+        autrice: 'Camille D.',
+        profil: '31 ans · Acné adulte & peau mixte · Serris',
+        date: 'Février',
+        note: 5,
+        titre: 'Un bilan honnête, sans vente forcée',
+        temoignage:
+          'À 31 ans, je ne comprenais plus l’apparition d’imperfections sur une peau pourtant déshydratée. Le diagnostic gratuit a duré quarante minutes avec une vraie écoute, sans chercher à me vendre quoi que ce soit sur le moment. Après trois séances douces et l’huile rééquilibrante choisie selon mon bilan, ma peau s’est nettement apaisée.',
+      },
+      {
+        id: 'avis-ines',
+        numero: '02',
+        autrice: 'Inès B.',
+        profil: '26 ans · Peau réactive à tendance atopique · Val d’Europe',
+        date: 'Janvier',
+        note: 5,
+        titre: 'Enfin des soins tolérés malgré mes allergies',
+        temoignage:
+          'Allergique à la plupart des cosmétiques du commerce, j’avais peur de faire une réaction. Le fait que les protocoles et les crèmes soient supervisés avec des médecins m’a rassurée. On a d’abord testé la tolérance lors de la consultation, puis j’ai démarré la crème haute tolérance avec des suivis gratuits réguliers. Zéro rougeur depuis.',
+      },
+      {
+        id: 'avis-nathalie',
+        numero: '03',
+        autrice: 'Nathalie M.',
+        profil: '52 ans · Ménopause & peau sèche · Bussy-Saint-Georges',
+        date: 'Décembre',
+        note: 5,
+        titre: 'Une peau sèche qui retrouve enfin du confort',
+        temoignage:
+          'Avec la ménopause, ma peau tirait en permanence et marquait la fatigue. J’ai apprécié la douceur de l’accueil à Serris et le fait d’ajuster le rythme selon mes besoins réels. L’association du soin nourrissant en cabine, de l’huile nutri-réparatrice et des compléments alimentaires m’a redonné souplesse et confort.',
+      },
+    ] as AvisItem[],
   },
   venir: {
     titre: 'Nous trouver',

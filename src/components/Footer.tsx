@@ -9,11 +9,12 @@ export function Footer() {
     {label: 'Les soins', ancre: 'soins'},
     {label: 'Produits', ancre: 'produits'},
     {label: 'Questions fréquentes', ancre: 'faq'},
+    {label: 'Avis', ancre: 'avis'},
     {label: 'Nous trouver', ancre: 'venir'},
   ];
 
   return (
-    <footer className="bg-[#FAF9F6] py-12 lg:py-16">
+    <footer className="bg-[#F1EFEA] py-12 lg:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#E3DFD7]">
           <div className="md:col-span-5">

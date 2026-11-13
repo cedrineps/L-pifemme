@@ -22,10 +22,10 @@ export function Header() {
           <BrandLogo variant="header" />
         </a>
 
-        {/* Zone 2: 5 single-line navigation links */}
+        {/* Zone 2: Single-line navigation links */}
         <nav
           aria-label="Navigation principale"
-          className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#5C5852]"
+          className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-[#5C5852]"
         >
           {SITE_DATA.nav.map((item) => (
             <a

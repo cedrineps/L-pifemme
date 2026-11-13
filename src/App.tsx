@@ -12,6 +12,7 @@ import {InstitutSection} from '@/src/components/InstitutSection';
 import {SoinsSection} from '@/src/components/SoinsSection';
 import {ProduitsSection} from '@/src/components/ProduitsSection';
 import {FaqSection} from '@/src/components/FaqSection';
+import {AvisSection} from '@/src/components/AvisSection';
 import {VenirSection} from '@/src/components/VenirSection';
 import {Footer} from '@/src/components/Footer';
 
@@ -53,6 +54,7 @@ export default function App() {
           }
         />
         <FaqSection />
+        <AvisSection />
         <VenirSection
           selectedMoment={momentSelection}
           selectedSoin={soinSelection}
