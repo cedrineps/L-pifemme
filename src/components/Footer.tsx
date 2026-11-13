@@ -1,0 +1,71 @@
+import {SITE_DATA} from '@/src/data/content';
+
+export function Footer() {
+  return (
+    <footer className="bg-[#FAF9F6] py-12 lg:py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#E3DFD7]">
+          <div className="md:col-span-5">
+            <a
+              href="#haut"
+              className="font-display text-2xl font-semibold text-[#1E1D1B]"
+            >
+              {SITE_DATA.site.nom}
+            </a>
+            <p className="mt-2 text-sm text-[#5C5852] max-w-sm">
+              {SITE_DATA.site.signature}
+            </p>
+          </div>
+
+          <div className="md:col-span-4 space-y-1.5 text-sm text-[#5C5852]">
+            <p className="font-medium text-[#1E1D1B]">
+              {SITE_DATA.site.adresse.rue},{' '}
+              <span className="tabular-nums">
+                {SITE_DATA.site.adresse.codePostal}
+              </span>{' '}
+              {SITE_DATA.site.adresse.ville}
+            </p>
+            <p className="tabular-nums">{SITE_DATA.site.contact.horaires}</p>
+            <p className="tabular-nums">
+              <a
+                href={SITE_DATA.site.contact.telephoneHref}
+                className="hover:text-[#1E1D1B] transition-colors"
+              >
+                {SITE_DATA.site.contact.telephone}
+              </a>
+              <span aria-hidden="true"> · </span>
+              <a
+                href={`mailto:${SITE_DATA.site.contact.email}`}
+                className="hover:text-[#1E1D1B] transition-colors"
+              >
+                {SITE_DATA.site.contact.email}
+              </a>
+            </p>
+          </div>
+
+          <nav
+            aria-label="Navigation pied de page"
+            className="md:col-span-3 flex flex-col gap-2 text-sm text-[#5C5852]"
+          >
+            {SITE_DATA.nav.map((item) => (
+              <a
+                key={item.ancre}
+                href={`#${item.ancre}`}
+                className="hover:text-[#1E1D1B] transition-colors w-fit"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[#5C5852]">
+          <p>{SITE_DATA.footer.mentions}</p>
+          <p className="tabular-nums">
+            © {new Date().getFullYear()} {SITE_DATA.site.nom}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

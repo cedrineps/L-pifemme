@@ -1,0 +1,6 @@
+{
+  "name": "L'épifemme",
+  "description": "Institut de soin à Serris (77700). Diagnostic de peau gratuit et suivis offerts, soins adaptés de l'adolescence à la ménopause, grossesse comprise.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
