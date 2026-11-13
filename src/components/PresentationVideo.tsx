@@ -26,7 +26,7 @@ export function PresentationVideo() {
       <div className="relative overflow-hidden rounded-lg border border-[#E3DFD7] bg-[#1E1D1B] aspect-video max-h-[480px] w-full">
         <video
           ref={videoRef}
-          src="/videos/epifemme-presentation.mp4"
+          src="/videos/epifemme-presentation.mp4?v=7"
           poster={SITE_DATA.photos.accueil.src}
           controls={hasStarted}
           playsInline

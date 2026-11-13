@@ -2,6 +2,13 @@ import devantureImg from '@/src/assets/images/epifemme_devanture_1794564342905.j
 import diagnosticImg from '@/src/assets/images/epifemme_diagnostic_1794564343012.jpg';
 import accueilImg from '@/src/assets/images/epifemme_accueil_1794564343469.jpg';
 import soinImg from '@/src/assets/images/epifemme_soin_1794564343946.jpg';
+import huileEquilibreImg from '@/src/assets/images/epifemme_brand_huile_grasses_1794576999298.jpg';
+import cremeToleranceImg from '@/src/assets/images/epifemme_brand_creme_atopique_1794576999189.jpg';
+import huileNutriImg from '@/src/assets/images/epifemme_brand_huile_seches_1794576999334.jpg';
+import cremeHydratanteImg from '@/src/assets/images/epifemme_brand_creme_mixtes_1794576999947.jpg';
+import cremeMaturesImg from '@/src/assets/images/epifemme_brand_creme_matures_1794577167965.jpg';
+import complementsEquilibreImg from '@/src/assets/images/epifemme_brand_complements_equilibre_1794577167442.jpg';
+import complementsEclatImg from '@/src/assets/images/epifemme_brand_complements_eclat_clean_1794577184154.jpg';
 
 export interface NavItem {
   label: string;
@@ -30,6 +37,19 @@ export interface SoinItem {
   texte: string;
 }
 
+export interface ProduitItem {
+  id: string;
+  categorie: 'huile' | 'creme' | 'complement';
+  categorieLabel: string;
+  nom: string;
+  typePeau: string;
+  description: string;
+  protocole: string;
+  contenance: string;
+  image: string;
+  alt: string;
+}
+
 export interface PhotoAsset {
   src: string;
   alt: string;
@@ -55,9 +75,9 @@ export const SITE_DATA = {
   nav: [
     {label: 'Votre parcours', ancre: 'parcours'},
     {label: 'Diagnostic gratuit', ancre: 'diagnostic'},
-    {label: "L'institut", ancre: 'institut'},
     {label: 'Les soins', ancre: 'soins'},
-    {label: 'Nous trouver', ancre: 'venir'},
+    {label: 'Produits', ancre: 'produits'},
+    {label: 'FAQ', ancre: 'faq'},
   ] as NavItem[],
   navCta: {
     label: 'Prendre rendez-vous',
@@ -213,6 +233,150 @@ export const SITE_DATA = {
     tarifsInfo:
       'Les prestations et tarifs détaillés sont précisés lors de votre diagnostic gratuit ou à l’accueil de l’institut.',
   },
+  produits: {
+    titre: 'Huiles, crèmes et compléments alimentaires L’épifemme',
+    intro:
+      'Deux huiles, trois crèmes et des compléments alimentaires adaptés à chaque type de peau (sèches, grasses, à tendance atopique, mixtes, sensibles ou matures), élaborés avec des médecins selon des protocoles travaillés avec eux. Aucun produit n’est vendu sans consultation préalable : votre soin est choisi uniquement d’après les résultats de votre diagnostic gratuit.',
+    consultationNote:
+      'Délivrance uniquement après consultation préalable : huiles, crèmes et compléments alimentaires ne peuvent pas être achetés sans bilan. Ils sont choisis sur mesure selon les résultats de votre diagnostic de peau.',
+    garanties: [
+      {
+        numero: '01',
+        titre: 'Une formule par type de peau',
+        texte:
+          'Peaux sèches, peaux grasses, peaux à tendance atopique, peaux mixtes, déshydratées ou matures.',
+      },
+      {
+        numero: '02',
+        titre: 'Consultation préalable obligatoire',
+        texte:
+          'Aucun achat sans bilan : chaque produit et complément est choisi selon les résultats de votre consultation.',
+      },
+    ],
+    engagementsEthiques: [
+      {
+        id: 'vegan',
+        sceau: 'VEGAN',
+        titre: 'Formules 100 % Vegan',
+        texte:
+          'Aucun ingrédient d’origine animale dans nos huiles, nos crèmes ni nos gélules végétales.',
+      },
+      {
+        id: 'peta',
+        sceau: 'PETA',
+        titre: 'Certifié PETA · Sans essais sur les animaux',
+        texte:
+          'Engagement strict contre les tests sur les animaux, sur les ingrédients comme sur les produits finis.',
+      },
+    ],
+    liste: [
+      {
+        id: 'huile-seches',
+        categorie: 'huile',
+        categorieLabel: 'Huile visage',
+        nom: "Huile Nutri-Confort L'épifemme",
+        typePeau: 'Peaux sèches (grossesse & ménopause)',
+        description:
+          'Une huile riche en acides gras botaniques, pensée pour nourrir durablement les peaux sèches en manque de souplesse et compatible pendant la grossesse.',
+        protocole:
+          'Protocole travaillé avec des médecins : prescrite et dosée uniquement après votre consultation selon votre niveau de sécheresse cutanée.',
+        contenance: '100 ml · Flacon pompe verre ambré',
+        image: huileNutriImg,
+        alt: "Flacon pompe ambré L'épifemme d'huile nourrissante pour peaux sèches",
+      },
+      {
+        id: 'huile-grasses',
+        categorie: 'huile',
+        categorieLabel: 'Huile visage',
+        nom: "Huile Botanique Équilibre L'épifemme",
+        typePeau: 'Peaux grasses (et tendance acnéique)',
+        description:
+          'Une huile sèche non comédogène qui aide à réguler l’excès de sébum des peaux grasses sans décaper ni fragiliser la barrière cutanée.',
+        protocole:
+          'Protocole travaillé avec des médecins : 2 à 3 gouttes le soir, conseillées après vérification de votre type de peau en consultation.',
+        contenance: '30 ml · Flacon pipette verre ambré',
+        image: huileEquilibreImg,
+        alt: "Flacon pipette ambré L'épifemme d'huile équilibrante pour peaux grasses",
+      },
+      {
+        id: 'creme-atopique',
+        categorie: 'creme',
+        categorieLabel: 'Crème visage',
+        nom: "Crème Barrière Haute Tolérance L'épifemme",
+        typePeau: 'Peaux à tendance atopique (et allergiques)',
+        description:
+          'Une crème apaisante à formule courte, sans parfum ajouté, conçue pour protéger les peaux à tendance atopique, très réactives ou sujettes aux allergies.',
+        protocole:
+          'Protocole travaillé avec des médecins : recommandée uniquement après analyse de vos antécédents et sensibilités lors de la consultation.',
+        contenance: '50 ml · Pot verre dépoli',
+        image: cremeToleranceImg,
+        alt: "Pot en verre dépoli L'épifemme de crème haute tolérance pour peaux à tendance atopique",
+      },
+      {
+        id: 'creme-mixtes',
+        categorie: 'creme',
+        categorieLabel: 'Crème visage',
+        nom: "Crème Hydratante Régulatrice L'épifemme",
+        typePeau: 'Peaux mixtes et déshydratées',
+        description:
+          'Une crème légère et confortable qui maintient l’hydratation sans alourdir la zone T lorsque la peau évolue au fil du cycle ou des saisons.',
+        protocole:
+          'Protocole travaillé avec des médecins : ajustement des apports selon les résultats de votre consultation et des suivis.',
+        contenance: '50 ml · Pot céramique',
+        image: cremeHydratanteImg,
+        alt: "Pot céramique L'épifemme de crème hydratante pour peaux mixtes et déshydratées",
+      },
+      {
+        id: 'creme-matures',
+        categorie: 'creme',
+        categorieLabel: 'Crème visage',
+        nom: "Crème Nutri-Apaisante Camomille L'épifemme",
+        typePeau: 'Peaux sensibles et matures',
+        description:
+          'Une crème enveloppante aux extraits botaniques apaisants, formulée pour redonner souplesse et apaisement aux peaux matures ou fragilisées.',
+        protocole:
+          'Protocole travaillé avec des médecins : intégrée au soin du soir ou en cure de confort après évaluation de votre peau.',
+        contenance: '30 ml · Pot verre ambré',
+        image: cremeMaturesImg,
+        alt: "Pot en verre ambré L'épifemme de crème apaisante à la camomille pour peaux sensibles et matures",
+      },
+      {
+        id: 'complement-equilibre',
+        categorie: 'complement',
+        categorieLabel: 'Complément alimentaire',
+        nom: "Compléments Peau & Équilibre L'épifemme",
+        typePeau: 'Peaux grasses, cycle et imperfections',
+        description:
+          'Gélules 100 % végétales à base d’actifs botaniques et oligo-éléments sélectionnés avec des médecins pour accompagner l’équilibre cutané de l’intérieur.',
+        protocole:
+          'Protocole travaillé avec des médecins : cure conseillée uniquement après bilan préalable, en tenant compte de votre moment de vie et de vos éventuels traitements.',
+        contenance: '60 gélules végétales · Flacon ambré',
+        image: complementsEquilibreImg,
+        alt: "Flacon en verre ambré L'épifemme de compléments alimentaires en gélules végétales",
+      },
+      {
+        id: 'complement-confort',
+        categorie: 'complement',
+        categorieLabel: 'Complément alimentaire',
+        nom: "Compléments Hydratation & Confort L'épifemme",
+        typePeau: 'Peaux sèches, atopiques et ménopause',
+        description:
+          'Gélules végétales formulées sans ingrédient d’origine animale pour soutenir l’hydratation et le confort des peaux sèches ou sujettes aux tiraillements.',
+        protocole:
+          'Protocole travaillé avec des médecins : durée et posologie définies lors de votre consultation gratuite (hors contre-indications médicales).',
+        contenance: '30 gélules végétales · Flacon dépoli',
+        image: complementsEclatImg,
+        alt: "Flacon dépoli L'épifemme de 30 gélules végétales pour le confort et l'hydratation de la peau",
+      },
+    ] as ProduitItem[],
+  },
+  doctolib: {
+    titre: 'En partenariat avec Doctolib',
+    texte:
+      'Parce que nos produits et protocoles sont travaillés avec des médecins, notre partenariat avec Doctolib facilite la prise de rendez-vous et votre orientation rapide vers un médecin ou un dermatologue dès que votre peau nécessite un avis médical.',
+    ctaLabel: 'Prendre rendez-vous sur Doctolib',
+    url: 'https://www.doctolib.fr/dermatologue/serris',
+  },
   faq: {
     titre: 'Questions fréquentes',
     intro:
@@ -231,7 +395,7 @@ export const SITE_DATA = {
         question:
           'Quelle plus value de votre produit comparé aux autres du commerce ?',
         reponse:
-          'La différence réside dans l’accompagnement autant que dans la formule : dans le commerce, on choisit souvent un soin isolé sans savoir s’il répond à l’état réel de sa peau ce jour-là. Chez L’épifemme, chaque produit est sélectionné à la suite d’un diagnostic gratuit tenant compte de votre type de peau et de votre moment de vie (cycle, grossesse, acné adulte, ménopause), puis réajusté gratuitement au fil des suivis, sans aucune obligation d’achat.',
+          'Aucun produit L’épifemme ne peut être acheté sans consultation préalable : contrairement au commerce où l’on choisit un soin seul, nos huiles et crèmes (100 % vegan et sans tests sur les animaux) ont été créées avec des médecins et sont sélectionnées uniquement en fonction des résultats de votre diagnostic gratuit, puis réajustées lors des suivis.',
       },
       {
         id: 'changement-produits',
@@ -239,6 +403,14 @@ export const SITE_DATA = {
         question: 'Quand savoir que mes produits ne me conviennent plus ?',
         reponse:
           'Des tiraillements après le nettoyage, des rougeurs inhabituelles, une peau qui brille plus vite ou au contraire reste inconfortable en fin de journée sont des signaux courants. Comme votre peau change avec les saisons, le cycle, le stress, une grossesse ou les variations hormonales, une routine efficace hier peut devenir inadaptée aujourd’hui. Dès que vous ressentez ce décalage, un diagnostic de suivi offert permet de faire le point et d’ajuster vos soins.',
+      },
+      {
+        id: 'supervision-medicale',
+        numero: '04',
+        question:
+          'Vos produits et protocoles sont-ils élaborés et testés avec une équipe médicale ?',
+        reponse:
+          'Oui. L’ensemble de nos huiles, crèmes et compléments alimentaires, ainsi que tous nos protocoles en cabine et à domicile, sont créés sous la supervision d’une équipe médicale. Chaque formule et chaque protocole font l’objet de tests rigoureux de tolérance et de sécurité — strictement sans essais sur les animaux, conformément à nos engagements Vegan et PETA — et ne sont délivrés qu’à l’issue de votre consultation préalable.',
       },
     ],
   },

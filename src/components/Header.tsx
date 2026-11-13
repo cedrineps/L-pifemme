@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {Menu, X} from 'lucide-react';
 import {SITE_DATA} from '@/src/data/content';
+import {BrandLogo} from '@/src/components/BrandLogo';
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -12,12 +13,13 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-[#E3DFD7]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single text wordmark */}
+        {/* Zone 1: Brand mark + wordmark */}
         <a
           href="#haut"
-          className="font-display text-2xl sm:text-[1.65rem] font-semibold tracking-tight text-[#1E1D1B] whitespace-nowrap shrink-0 hover:text-[#2E4235] transition-colors duration-150"
+          aria-label={`${SITE_DATA.site.nom} — Retour en haut`}
+          className="whitespace-nowrap shrink-0 hover:opacity-85 transition-opacity duration-150"
         >
-          {SITE_DATA.site.nom}
+          <BrandLogo variant="header" />
         </a>
 
         {/* Zone 2: 5 single-line navigation links */}
@@ -29,7 +31,7 @@ export function Header() {
             <a
               key={item.ancre}
               href={`#${item.ancre}`}
-              className="whitespace-nowrap shrink-0 py-1 hover:text-[#1E1D1B] border-b border-transparent hover:border-[#2E4235] transition-colors duration-150"
+              className="whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:text-[#1E1D1B] hover:border-[#2E4235] transition-colors duration-150"
             >
               {item.label}
             </a>
@@ -64,7 +66,10 @@ export function Header() {
           id="menu-mobile"
           className="lg:hidden border-t border-[#E3DFD7] bg-[#FAF9F6] px-4 py-4"
         >
-          <nav aria-label="Navigation mobile" className="flex flex-col divide-y divide-[#E3DFD7]">
+          <nav
+            aria-label="Navigation mobile"
+            className="flex flex-col divide-y divide-[#E3DFD7]"
+          >
             {SITE_DATA.nav.map((item) => (
               <a
                 key={item.ancre}

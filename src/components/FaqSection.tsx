@@ -14,7 +14,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="py-16 lg:py-24 bg-[#F1EFEA] border-b border-[#E3DFD7]"
+      className="py-16 lg:py-24 bg-[#FAF9F6] border-b border-[#E3DFD7]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -29,7 +29,7 @@ export function FaqSection() {
             <div className="mt-7">
               <a
                 href="#venir"
-                className="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-[#2E4235] border border-[#2E4235] bg-transparent rounded-md hover:bg-[#2E4235] hover:text-[#FAF9F6] transition-colors duration-150 whitespace-nowrap min-h-[44px]"
+                className="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-[#2E4235] border border-[#2E4235] rounded-md hover:bg-[#2E4235] hover:text-[#FAF9F6] transition-colors duration-150 whitespace-nowrap min-h-[44px]"
               >
                 Poser une question lors du diagnostic
               </a>

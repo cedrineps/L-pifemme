@@ -1,18 +1,30 @@
 import {SITE_DATA} from '@/src/data/content';
+import {BrandLogo} from '@/src/components/BrandLogo';
 
 export function Footer() {
+  const footerLinks = [
+    {label: 'Votre parcours', ancre: 'parcours'},
+    {label: 'Diagnostic gratuit', ancre: 'diagnostic'},
+    {label: "L'institut", ancre: 'institut'},
+    {label: 'Les soins', ancre: 'soins'},
+    {label: 'Produits', ancre: 'produits'},
+    {label: 'Questions fréquentes', ancre: 'faq'},
+    {label: 'Nous trouver', ancre: 'venir'},
+  ];
+
   return (
-    <footer className="bg-[#F1EFEA] py-12 lg:py-16">
+    <footer className="bg-[#FAF9F6] py-12 lg:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#E3DFD7]">
           <div className="md:col-span-5">
             <a
               href="#haut"
-              className="font-display text-2xl font-semibold text-[#1E1D1B]"
+              aria-label={`${SITE_DATA.site.nom} — Retour en haut`}
+              className="inline-block hover:opacity-85 transition-opacity"
             >
-              {SITE_DATA.site.nom}
+              <BrandLogo variant="footer" />
             </a>
-            <p className="mt-2 text-sm text-[#5C5852] max-w-sm">
+            <p className="mt-3 text-sm text-[#5C5852] max-w-sm">
               {SITE_DATA.site.signature}
             </p>
           </div>
@@ -47,7 +59,7 @@ export function Footer() {
             aria-label="Navigation pied de page"
             className="md:col-span-3 flex flex-col gap-2 text-sm text-[#5C5852]"
           >
-            {SITE_DATA.nav.map((item) => (
+            {footerLinks.map((item) => (
               <a
                 key={item.ancre}
                 href={`#${item.ancre}`}
@@ -56,12 +68,6 @@ export function Footer() {
                 {item.label}
               </a>
             ))}
-            <a
-              href="#faq"
-              className="hover:text-[#1E1D1B] transition-colors w-fit"
-            >
-              Questions fréquentes
-            </a>
           </nav>
         </div>
 

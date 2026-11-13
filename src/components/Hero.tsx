@@ -2,6 +2,7 @@ import {ArrowRight} from 'lucide-react';
 import {SITE_DATA} from '@/src/data/content';
 import {ResilientImage} from '@/src/components/ResilientImage';
 import {PresentationVideo} from '@/src/components/PresentationVideo';
+import {BrandLogo} from '@/src/components/BrandLogo';
 
 export function Hero() {
   const photo = SITE_DATA.photos.devanture;
@@ -14,6 +15,8 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Editorial proposition */}
           <div className="lg:col-span-6 flex flex-col justify-center">
+            <BrandLogo variant="hero" />
+
             <p className="text-sm text-[#5C5852] mb-4 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>{SITE_DATA.site.signature}</span>
               <span aria-hidden="true">·</span>
