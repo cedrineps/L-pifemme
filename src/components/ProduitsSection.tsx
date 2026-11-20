@@ -18,7 +18,7 @@ function VeganSealSvg() {
   return (
     <svg
       viewBox="0 0 64 64"
-      className="w-12 h-12 shrink-0 text-[#2E4235]"
+      className="w-12 h-12 shrink-0 text-[#2C4033]"
       fill="none"
       aria-hidden="true"
     >
@@ -62,7 +62,7 @@ function PetaSealSvg() {
   return (
     <svg
       viewBox="0 0 64 64"
-      className="w-12 h-12 shrink-0 text-[#2E4235]"
+      className="w-12 h-12 shrink-0 text-[#2C4033]"
       fill="none"
       aria-hidden="true"
     >
@@ -139,30 +139,30 @@ export function ProduitsSection({
   return (
     <section
       id="produits"
-      className="py-16 lg:py-24 bg-[#F1EFEA] border-b border-[#E3DFD7]"
+      className="py-16 lg:py-24 bg-[#F2EDE4] border-b border-[#DDD6C9]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading + Key guarantees */}
+        {/* Heading + Key medical guarantees */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <div className="lg:col-span-6">
-            <h2 className="font-display text-[clamp(2rem,3.4vw,2.85rem)] font-medium leading-[1.12] tracking-[-0.015em] text-[#1E1D1B]">
+            <h2 className="font-display text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A]">
               {SITE_DATA.produits.titre}
             </h2>
-            <p className="mt-4 text-base text-[#5C5852] leading-relaxed max-w-[56ch]">
+            <p className="mt-4 text-base text-[#5F5A52] leading-relaxed max-w-[56ch]">
               {SITE_DATA.produits.intro}
             </p>
           </div>
 
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 border border-[#E3DFD7] rounded-lg bg-[#FAF9F6] divide-y sm:divide-y-0 sm:divide-x divide-[#E3DFD7]">
-            {SITE_DATA.produits.garanties.map((g) => (
-              <div key={g.numero} className="p-5">
-                <span className="text-xs font-medium tabular-nums text-[#5C5852]">
-                  {g.numero}.
-                </span>
-                <h3 className="mt-1 text-sm font-semibold text-[#1E1D1B]">
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 border-t border-b border-[#DDD6C9] divide-y sm:divide-y-0 sm:divide-x divide-[#DDD6C9]">
+            {SITE_DATA.produits.garanties.map((g, idx) => (
+              <div
+                key={g.numero}
+                className={`py-5 ${idx === 0 ? 'sm:pr-6' : 'sm:pl-6'}`}
+              >
+                <h3 className="font-display text-lg font-medium text-[#1E1D1A]">
                   {g.titre}
                 </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-[#5C5852] leading-relaxed">
+                <p className="mt-1.5 text-xs sm:text-sm text-[#5F5A52] leading-relaxed">
                   {g.texte}
                 </p>
               </div>
@@ -171,25 +171,25 @@ export function ProduitsSection({
         </div>
 
         {/* Consultation-required notice + Vegan & PETA seals */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div className="lg:col-span-5 p-5 sm:p-6 rounded-lg border border-[#E3DFD7] bg-[#FAF9F6] flex flex-col justify-center">
-            <p className="text-xs font-semibold text-[#2E4235]">
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 border-t border-b border-[#DDD6C9] py-6">
+          <div className="lg:col-span-5 flex flex-col justify-center lg:pr-6 lg:border-r lg:border-[#DDD6C9]">
+            <p className="text-xs uppercase tracking-[0.1em] font-medium text-[#2C4033]">
               Sur consultation uniquement
             </p>
-            <p className="mt-1.5 text-sm text-[#1E1D1B] leading-relaxed">
+            <p className="mt-2 text-sm text-[#1E1D1A] leading-relaxed">
               {SITE_DATA.produits.consultationNote}
             </p>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border border-[#E3DFD7] rounded-lg bg-[#FAF9F6] divide-y sm:divide-y-0 sm:divide-x divide-[#E3DFD7]">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
             {SITE_DATA.produits.engagementsEthiques.map((eng) => (
-              <div key={eng.id} className="p-5 flex items-center gap-4">
+              <div key={eng.id} className="flex items-center gap-4">
                 {eng.id === 'vegan' ? <VeganSealSvg /> : <PetaSealSvg />}
                 <div>
-                  <h3 className="text-sm font-semibold text-[#1E1D1B]">
+                  <h3 className="text-sm font-semibold text-[#1E1D1A]">
                     {eng.titre}
                   </h3>
-                  <p className="mt-1 text-xs text-[#5C5852] leading-relaxed">
+                  <p className="mt-1 text-xs text-[#5F5A52] leading-relaxed">
                     {eng.texte}
                   </p>
                 </div>
@@ -198,12 +198,12 @@ export function ProduitsSection({
           </div>
         </div>
 
-        {/* Carousel toolbar: Category filter + Prev/Next controls */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
+        {/* Carousel toolbar: Editorial underline filter + Prev/Next controls */}
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD6C9] pb-3">
           <div
             role="group"
             aria-label="Filtrer par catégorie de produit"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#FAF9F6] border border-[#E3DFD7] rounded-md"
+            className="flex flex-wrap items-center gap-6"
           >
             {(
               [
@@ -220,10 +220,10 @@ export function ProduitsSection({
                   type="button"
                   onClick={() => handleFilterChange(tab.id)}
                   aria-pressed={active}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer min-h-[40px] ${
+                  className={`py-2 text-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer min-h-[40px] border-b-2 -mb-[13px] ${
                     active
-                      ? 'bg-[#2E4235] text-[#FAF9F6]'
-                      : 'text-[#5C5852] hover:text-[#1E1D1B]'
+                      ? 'font-medium text-[#1E1D1A] border-[#2C4033]'
+                      : 'font-normal text-[#5F5A52] border-transparent hover:text-[#1E1D1A]'
                   }`}
                 >
                   {tab.label}
@@ -233,15 +233,15 @@ export function ProduitsSection({
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs font-medium tabular-nums text-[#5C5852]">
-              0{safeIndex + 1} / 0{items.length}
+            <span className="text-xs font-medium tabular-nums text-[#5F5A52]">
+              {safeIndex + 1} / {items.length}
             </span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handlePrev}
                 aria-label="Produit précédent"
-                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-md border border-[#E3DFD7] bg-[#FAF9F6] text-[#1E1D1B] hover:border-[#2E4235] hover:text-[#2E4235] transition-colors duration-150 cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[2px] border border-[#DDD6C9] bg-[#FAF8F4] text-[#1E1D1A] hover:border-[#2C4033] hover:text-[#2C4033] transition-colors duration-150 cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -249,7 +249,7 @@ export function ProduitsSection({
                 type="button"
                 onClick={handleNext}
                 aria-label="Produit suivant"
-                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-md border border-[#E3DFD7] bg-[#FAF9F6] text-[#1E1D1B] hover:border-[#2E4235] hover:text-[#2E4235] transition-colors duration-150 cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[2px] border border-[#DDD6C9] bg-[#FAF8F4] text-[#1E1D1A] hover:border-[#2C4033] hover:text-[#2C4033] transition-colors duration-150 cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -261,10 +261,10 @@ export function ProduitsSection({
         {current && (
           <div
             aria-live="polite"
-            className="mt-5 bg-[#FAF9F6] border border-[#E3DFD7] rounded-lg overflow-hidden"
+            className="mt-6 bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] overflow-hidden"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[472px]">
-              <div className="lg:col-span-6 p-4 sm:p-6 bg-[#F1EFEA]/50 flex items-center justify-center">
+              <div className="lg:col-span-6 p-4 sm:p-6 bg-[#F2EDE4]/45 flex items-center justify-center">
                 <div className="w-full aspect-[4/3]">
                   <ResilientImage
                     key={current.id}
@@ -278,8 +278,8 @@ export function ProduitsSection({
 
               <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                 <div>
-                  <p className="text-xs text-[#5C5852] flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="font-medium text-[#2E4235]">
+                  <p className="text-xs text-[#5F5A52] flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="font-medium text-[#2C4033]">
                       {current.categorieLabel}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -288,24 +288,24 @@ export function ProduitsSection({
                     <span>Vegan &amp; PETA</span>
                   </p>
 
-                  <h3 className="mt-2 font-display text-2xl sm:text-3xl font-medium text-[#1E1D1B]">
+                  <h3 className="mt-2 font-display text-2xl sm:text-3xl font-normal text-[#1E1D1A]">
                     {current.nom}
                   </h3>
 
-                  <p className="mt-3 text-sm font-medium text-[#1E1D1B]">
+                  <p className="mt-3 text-sm font-medium text-[#1E1D1A]">
                     Type de peau :{' '}
-                    <span className="text-[#2E4235]">{current.typePeau}</span>
+                    <span className="text-[#2C4033]">{current.typePeau}</span>
                   </p>
 
-                  <p className="mt-4 text-base text-[#5C5852] leading-relaxed">
+                  <p className="mt-4 text-base text-[#5F5A52] leading-relaxed">
                     {current.description}
                   </p>
 
-                  <div className="mt-6 pt-5 border-t border-[#E3DFD7] space-y-2">
-                    <p className="text-sm text-[#1E1D1B] leading-relaxed">
+                  <div className="mt-6 pt-5 border-t border-[#DDD6C9] space-y-2">
+                    <p className="text-sm text-[#1E1D1A] leading-relaxed">
                       {current.protocole}
                     </p>
-                    <p className="text-xs text-[#5C5852]">
+                    <p className="text-xs italic text-[#5F5A52]">
                       Vente uniquement à l’issue d’une consultation préalable selon les résultats de votre bilan.
                     </p>
                   </div>
@@ -315,7 +315,7 @@ export function ProduitsSection({
                   <a
                     href="#venir"
                     onClick={() => onSelectProduitForBooking(current.nom)}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#FAF9F6] bg-[#2E4235] rounded-md hover:bg-[#233329] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px]"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#FAF8F4] bg-[#2C4033] rounded-[2px] hover:bg-[#213127] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px]"
                   >
                     <span>Réserver ma consultation préalable</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -326,7 +326,7 @@ export function ProduitsSection({
           </div>
         )}
 
-        {/* Quick-select carousel thumbnails showing each skin type */}
+        {/* Quick-select selector strip showing each skin type without mechanical 01..07 numbering */}
         <div
           className={`mt-4 grid gap-3 ${
             items.length === 2
@@ -343,18 +343,16 @@ export function ProduitsSection({
                 key={item.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`text-left p-3.5 rounded-md border transition-colors duration-150 cursor-pointer min-h-[44px] ${
+                className={`text-left p-3.5 rounded-[2px] border transition-colors duration-150 cursor-pointer min-h-[44px] ${
                   isSelected
-                    ? 'bg-[#FAF9F6] border-[#2E4235]'
-                    : 'bg-[#FAF9F6]/60 border-[#E3DFD7] hover:bg-[#FAF9F6]'
+                    ? 'bg-[#FAF8F4] border-[#2C4033]'
+                    : 'bg-[#FAF8F4]/55 border-[#DDD6C9] hover:bg-[#FAF8F4]'
                 }`}
               >
-                <p className="text-xs text-[#5C5852] flex items-center gap-1.5">
-                  <span className="tabular-nums">0{idx + 1}.</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="truncate">{item.typePeau}</span>
+                <p className="text-xs text-[#5F5A52] truncate">
+                  {item.typePeau}
                 </p>
-                <p className="mt-1 text-sm font-medium text-[#1E1D1B] truncate">
+                <p className="mt-1 text-sm font-medium text-[#1E1D1A] truncate">
                   {item.nom}
                 </p>
               </button>
@@ -362,16 +360,16 @@ export function ProduitsSection({
           })}
         </div>
 
-        {/* Doctolib partnership strip */}
-        <div className="mt-10 p-6 sm:p-8 rounded-lg border border-[#E3DFD7] bg-[#FAF9F6] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        {/* Doctolib partnership editorial strip */}
+        <div className="mt-12 pt-8 border-t border-[#DDD6C9] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-[#2E4235]">
+            <p className="text-xs uppercase tracking-[0.1em] font-medium text-[#2C4033]">
               Coordination médicale &amp; suivi
             </p>
-            <h3 className="mt-1 font-display text-2xl font-medium text-[#1E1D1B]">
+            <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-normal text-[#1E1D1A]">
               {SITE_DATA.doctolib.titre}
             </h3>
-            <p className="mt-2 text-sm sm:text-base text-[#5C5852] leading-relaxed">
+            <p className="mt-2 text-sm sm:text-base text-[#5F5A52] leading-relaxed">
               {SITE_DATA.doctolib.texte}
             </p>
           </div>
@@ -380,7 +378,7 @@ export function ProduitsSection({
             href={SITE_DATA.doctolib.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#2E4235] border border-[#2E4235] bg-transparent rounded-md hover:bg-[#2E4235] hover:text-[#FAF9F6] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] w-fit"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#2C4033] border border-[#2C4033] bg-[#FAF8F4] rounded-[2px] hover:bg-[#2C4033] hover:text-[#FAF8F4] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] w-fit"
           >
             <span>{SITE_DATA.doctolib.ctaLabel}</span>
             <ExternalLink className="w-4 h-4" aria-hidden="true" />

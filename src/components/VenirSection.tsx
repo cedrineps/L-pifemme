@@ -115,27 +115,27 @@ export function VenirSection({
   };
 
   return (
-    <section id="venir" className="py-16 lg:py-24 bg-[#FAF9F6] border-b border-[#E3DFD7]">
+    <section id="venir" className="py-16 lg:py-24 bg-[#FAF8F4] border-b border-[#DDD6C9]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left column: Serris location & direct contact */}
           <div className="lg:col-span-5">
-            <h2 className="font-display text-[clamp(2rem,3.4vw,2.85rem)] font-medium leading-[1.12] tracking-[-0.015em] text-[#1E1D1B]">
+            <h2 className="font-display text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A]">
               {SITE_DATA.venir.titre}
             </h2>
-            <p className="mt-4 text-base text-[#5C5852] leading-relaxed">
+            <p className="mt-4 text-base text-[#5F5A52] leading-relaxed">
               {SITE_DATA.venir.texte}
             </p>
 
-            <dl className="mt-8 divide-y divide-[#E3DFD7] border-t border-b border-[#E3DFD7]">
+            <dl className="mt-8 divide-y divide-[#DDD6C9] border-t border-b border-[#DDD6C9]">
               <div className="py-4 flex items-start gap-3.5">
                 <MapPin
-                  className="w-4 h-4 text-[#2E4235] shrink-0 mt-1"
+                  className="w-4 h-4 text-[#2C4033] shrink-0 mt-1"
                   aria-hidden="true"
                 />
                 <div>
-                  <dt className="text-xs font-medium text-[#5C5852]">Adresse</dt>
-                  <dd className="mt-1 text-sm sm:text-base text-[#1E1D1B]">
+                  <dt className="text-xs font-medium text-[#5F5A52]">Adresse</dt>
+                  <dd className="mt-1 text-sm sm:text-base text-[#1E1D1A]">
                     {SITE_DATA.site.adresse.rue}
                     <br />
                     <span className="tabular-nums">
@@ -148,12 +148,12 @@ export function VenirSection({
 
               <div className="py-4 flex items-start gap-3.5">
                 <Clock
-                  className="w-4 h-4 text-[#2E4235] shrink-0 mt-1"
+                  className="w-4 h-4 text-[#2C4033] shrink-0 mt-1"
                   aria-hidden="true"
                 />
                 <div>
-                  <dt className="text-xs font-medium text-[#5C5852]">Horaires</dt>
-                  <dd className="mt-1 text-sm sm:text-base text-[#1E1D1B] tabular-nums">
+                  <dt className="text-xs font-medium text-[#5F5A52]">Horaires</dt>
+                  <dd className="mt-1 text-sm sm:text-base text-[#1E1D1A] tabular-nums">
                     {SITE_DATA.site.contact.horaires}
                   </dd>
                 </div>
@@ -161,15 +161,15 @@ export function VenirSection({
 
               <div className="py-4 flex items-start gap-3.5">
                 <Phone
-                  className="w-4 h-4 text-[#2E4235] shrink-0 mt-1"
+                  className="w-4 h-4 text-[#2C4033] shrink-0 mt-1"
                   aria-hidden="true"
                 />
                 <div>
-                  <dt className="text-xs font-medium text-[#5C5852]">Téléphone</dt>
+                  <dt className="text-xs font-medium text-[#5F5A52]">Téléphone</dt>
                   <dd className="mt-1">
                     <a
                       href={SITE_DATA.site.contact.telephoneHref}
-                      className="text-sm sm:text-base font-medium text-[#1E1D1B] tabular-nums hover:text-[#2E4235] underline decoration-[#E3DFD7] underline-offset-4 hover:decoration-[#2E4235] transition-colors"
+                      className="text-sm sm:text-base font-medium text-[#1E1D1A] tabular-nums hover:text-[#2C4033] underline decoration-[#DDD6C9] underline-offset-4 hover:decoration-[#2C4033] transition-colors"
                     >
                       {SITE_DATA.site.contact.telephone}
                     </a>
@@ -179,15 +179,15 @@ export function VenirSection({
 
               <div className="py-4 flex items-start gap-3.5">
                 <Mail
-                  className="w-4 h-4 text-[#2E4235] shrink-0 mt-1"
+                  className="w-4 h-4 text-[#2C4033] shrink-0 mt-1"
                   aria-hidden="true"
                 />
                 <div>
-                  <dt className="text-xs font-medium text-[#5C5852]">E-mail</dt>
+                  <dt className="text-xs font-medium text-[#5F5A52]">E-mail</dt>
                   <dd className="mt-1">
                     <a
                       href={`mailto:${SITE_DATA.site.contact.email}`}
-                      className="text-sm sm:text-base font-medium text-[#1E1D1B] hover:text-[#2E4235] underline decoration-[#E3DFD7] underline-offset-4 hover:decoration-[#2E4235] transition-colors"
+                      className="text-sm sm:text-base font-medium text-[#1E1D1A] hover:text-[#2C4033] underline decoration-[#DDD6C9] underline-offset-4 hover:decoration-[#2C4033] transition-colors"
                     >
                       {SITE_DATA.site.contact.email}
                     </a>
@@ -196,12 +196,12 @@ export function VenirSection({
               </div>
             </dl>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-4">
               <a
                 href={SITE_DATA.venir.carte.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#1E1D1B] border border-[#E3DFD7] bg-[#FAF9F6] rounded-md hover:border-[#2E4235] hover:text-[#2E4235] transition-colors duration-150 whitespace-nowrap min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#1E1D1A] border border-[#DDD6C9] bg-[#FAF8F4] rounded-[2px] hover:border-[#2C4033] hover:text-[#2C4033] transition-colors duration-150 whitespace-nowrap min-h-[44px]"
               >
                 <span>{SITE_DATA.venir.carte.label}</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -211,7 +211,7 @@ export function VenirSection({
                 href={SITE_DATA.doctolib.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#2E4235] border border-[#2E4235] bg-[#FAF9F6] rounded-md hover:bg-[#2E4235] hover:text-[#FAF9F6] transition-colors duration-150 whitespace-nowrap min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#2C4033] border border-[#2C4033] bg-[#FAF8F4] rounded-[2px] hover:bg-[#2C4033] hover:text-[#FAF8F4] transition-colors duration-150 whitespace-nowrap min-h-[44px]"
               >
                 <span>Partenariat Doctolib</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -219,12 +219,12 @@ export function VenirSection({
             </div>
           </div>
 
-          {/* Right column: Booking request form */}
-          <div className="lg:col-span-7 bg-[#F1EFEA]/65 border border-[#E3DFD7] rounded-lg p-6 sm:p-8 lg:p-10">
-            <h3 className="font-display text-2xl sm:text-3xl font-medium text-[#1E1D1B]">
+          {/* Right column: Booking request sheet */}
+          <div className="lg:col-span-7 bg-[#F2EDE4]/70 border border-[#DDD6C9] rounded-[2px] p-6 sm:p-8 lg:p-10">
+            <h3 className="font-display text-2xl sm:text-3xl font-normal text-[#1E1D1A]">
               {SITE_DATA.venir.rdvTitre}
             </h3>
-            <p className="mt-2.5 text-sm sm:text-base text-[#5C5852] leading-relaxed">
+            <p className="mt-2.5 text-sm sm:text-base text-[#5F5A52] leading-relaxed">
               {SITE_DATA.venir.rdvTexte}
             </p>
 
@@ -232,27 +232,27 @@ export function VenirSection({
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-8 pt-6 border-t border-[#E3DFD7] space-y-5"
+                className="mt-8 pt-6 border-t border-[#DDD6C9] space-y-5"
               >
                 <div className="flex items-start gap-3">
                   <CheckCircle2
-                    className="w-5 h-5 text-[#2E4235] shrink-0 mt-0.5"
+                    className="w-5 h-5 text-[#2C4033] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <div>
-                    <h4 className="text-base font-semibold text-[#1E1D1B]">
+                    <h4 className="text-base font-semibold text-[#1E1D1A]">
                       Demande prête pour confirmation
                     </h4>
-                    <p className="mt-1 text-sm text-[#5C5852] leading-relaxed">
+                    <p className="mt-1 text-sm text-[#5F5A52] leading-relaxed">
                       Votre demande a bien été enregistrée pour{' '}
-                      <span className="font-medium text-[#1E1D1B]">
+                      <span className="font-medium text-[#1E1D1A]">
                         {submitted.nom}
                       </span>
                       . Vous pouvez également nous l’envoyer directement par e-mail
                       ou nous appeler au{' '}
                       <a
                         href={SITE_DATA.site.contact.telephoneHref}
-                        className="font-medium text-[#2E4235] tabular-nums underline underline-offset-2"
+                        className="font-medium text-[#2C4033] tabular-nums underline underline-offset-2"
                       >
                         {SITE_DATA.site.contact.telephone}
                       </a>
@@ -261,28 +261,28 @@ export function VenirSection({
                   </div>
                 </div>
 
-                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-md bg-[#F1EFEA] border border-[#E3DFD7] text-sm">
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-[2px] bg-[#FAF8F4] border border-[#DDD6C9] text-sm">
                   <div>
-                    <dt className="text-xs text-[#5C5852]">Coordonnées</dt>
-                    <dd className="mt-0.5 font-medium text-[#1E1D1B]">
+                    <dt className="text-xs text-[#5F5A52]">Coordonnées</dt>
+                    <dd className="mt-0.5 font-medium text-[#1E1D1A]">
                       {submitted.contact}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#5C5852]">Objet</dt>
-                    <dd className="mt-0.5 font-medium text-[#1E1D1B]">
+                    <dt className="text-xs text-[#5F5A52]">Objet</dt>
+                    <dd className="mt-0.5 font-medium text-[#1E1D1A]">
                       {submitted.objet}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#5C5852]">Moment de vie</dt>
-                    <dd className="mt-0.5 font-medium text-[#1E1D1B]">
+                    <dt className="text-xs text-[#5F5A52]">Moment de vie</dt>
+                    <dd className="mt-0.5 font-medium text-[#1E1D1A]">
                       {submitted.moment}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#5C5852]">Créneau souhaité</dt>
-                    <dd className="mt-0.5 font-medium text-[#1E1D1B] tabular-nums">
+                    <dt className="text-xs text-[#5F5A52]">Créneau souhaité</dt>
+                    <dd className="mt-0.5 font-medium text-[#1E1D1A] tabular-nums">
                       {submitted.creneau}
                     </dd>
                   </div>
@@ -291,7 +291,7 @@ export function VenirSection({
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={buildMailtoHref(submitted)}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#FAF9F6] bg-[#2E4235] rounded-md hover:bg-[#233329] transition-colors whitespace-nowrap min-h-[44px]"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#FAF8F4] bg-[#2C4033] rounded-[2px] hover:bg-[#213127] transition-colors whitespace-nowrap min-h-[44px]"
                   >
                     <Mail className="w-4 h-4" aria-hidden="true" />
                     <span>Envoyer par e-mail à l’institut</span>
@@ -300,7 +300,7 @@ export function VenirSection({
                   <button
                     type="button"
                     onClick={() => setSubmitted(null)}
-                    className="inline-flex items-center justify-center px-4 py-3 text-sm font-medium text-[#5C5852] hover:text-[#1E1D1B] border border-[#E3DFD7] rounded-md bg-transparent transition-colors whitespace-nowrap min-h-[44px] cursor-pointer"
+                    className="inline-flex items-center justify-center px-4 py-3 text-sm font-medium text-[#5F5A52] hover:text-[#1E1D1A] border border-[#DDD6C9] rounded-[2px] bg-transparent transition-colors whitespace-nowrap min-h-[44px] cursor-pointer"
                   >
                     Modifier ma demande
                   </button>
@@ -311,7 +311,7 @@ export function VenirSection({
                 {errorMsg && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 p-3.5 rounded-md border border-[#8B3A3A]/30 bg-[#8B3A3A]/5 text-sm text-[#6E2626]"
+                    className="flex items-start gap-2.5 p-3.5 rounded-[2px] border border-[#8B3A3A]/30 bg-[#8B3A3A]/5 text-sm text-[#6E2626]"
                   >
                     <AlertCircle
                       className="w-4 h-4 shrink-0 mt-0.5"
@@ -325,7 +325,7 @@ export function VenirSection({
                   <div>
                     <label
                       htmlFor="rdv-nom"
-                      className="block text-xs font-medium text-[#1E1D1B] mb-1.5"
+                      className="block text-xs font-medium text-[#1E1D1A] mb-1.5"
                     >
                       Prénom et nom *
                     </label>
@@ -338,14 +338,14 @@ export function VenirSection({
                         setForm((prev) => ({...prev, nom: e.target.value}))
                       }
                       placeholder="Camille Laurent"
-                      className="w-full px-3.5 py-2.5 text-sm text-[#1E1D1B] bg-[#FAF9F6] border border-[#E3DFD7] rounded-md focus:border-[#2E4235] focus:outline-none min-h-[44px]"
+                      className="w-full px-3.5 py-2.5 text-sm text-[#1E1D1A] bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] focus:border-[#2C4033] focus:outline-none min-h-[44px]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="rdv-contact"
-                      className="block text-xs font-medium text-[#1E1D1B] mb-1.5"
+                      className="block text-xs font-medium text-[#1E1D1A] mb-1.5"
                     >
                       Téléphone ou e-mail *
                     </label>
@@ -358,7 +358,7 @@ export function VenirSection({
                         setForm((prev) => ({...prev, contact: e.target.value}))
                       }
                       placeholder="06 12 34 56 78 ou nom@exemple.fr"
-                      className="w-full px-3.5 py-2.5 text-sm text-[#1E1D1B] bg-[#FAF9F6] border border-[#E3DFD7] rounded-md focus:border-[#2E4235] focus:outline-none min-h-[44px]"
+                      className="w-full px-3.5 py-2.5 text-sm text-[#1E1D1A] bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] focus:border-[#2C4033] focus:outline-none min-h-[44px]"
                     />
                   </div>
                 </div>
@@ -367,7 +367,7 @@ export function VenirSection({
                   <div>
                     <label
                       htmlFor="rdv-objet"
-                      className="block text-xs font-medium text-[#1E1D1B] mb-1.5"
+                      className="block text-xs font-medium text-[#1E1D1A] mb-1.5"
                     >
                       Motif du rendez-vous
                     </label>
@@ -377,7 +377,7 @@ export function VenirSection({
                       onChange={(e) =>
                         setForm((prev) => ({...prev, objet: e.target.value}))
                       }
-                      className="w-full px-3.5 py-2.5 text-sm text-[#1E1D1B] bg-[#FAF9F6] border border-[#E3DFD7] rounded-md focus:border-[#2E4235] focus:outline-none min-h-[44px]"
+                      className="w-full px-3.5 py-2.5 text-sm text-[#1E1D1A] bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] focus:border-[#2C4033] focus:outline-none min-h-[44px]"
                     >
                       <option value="Diagnostic initial offert">
                         Diagnostic initial offert
@@ -408,7 +408,7 @@ export function VenirSection({
                   <div>
                     <label
                       htmlFor="rdv-moment"
-                      className="block text-xs font-medium text-[#1E1D1B] mb-1.5"
+                      className="block text-xs font-medium text-[#1E1D1A] mb-1.5"
                     >
                       Moment de vie concerné
                     </label>
@@ -418,7 +418,7 @@ export function VenirSection({
                       onChange={(e) =>
                         setForm((prev) => ({...prev, moment: e.target.value}))
                       }
-                      className="w-full px-3.5 py-2.5 text-sm text-[#1E1D1B] bg-[#FAF9F6] border border-[#E3DFD7] rounded-md focus:border-[#2E4235] focus:outline-none min-h-[44px]"
+                      className="w-full px-3.5 py-2.5 text-sm text-[#1E1D1A] bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] focus:border-[#2C4033] focus:outline-none min-h-[44px]"
                     >
                       <option value="Premier diagnostic gratuit">
                         Je ne sais pas encore
@@ -435,7 +435,7 @@ export function VenirSection({
                 <div>
                   <label
                     htmlFor="rdv-creneau"
-                    className="block text-xs font-medium text-[#1E1D1B] mb-1.5"
+                    className="block text-xs font-medium text-[#1E1D1A] mb-1.5"
                   >
                     Créneau souhaité (du lundi au vendredi)
                   </label>
@@ -445,7 +445,7 @@ export function VenirSection({
                     onChange={(e) =>
                       setForm((prev) => ({...prev, creneau: e.target.value}))
                     }
-                    className="w-full px-3.5 py-2.5 text-sm text-[#1E1D1B] bg-[#FAF9F6] border border-[#E3DFD7] rounded-md focus:border-[#2E4235] focus:outline-none min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 text-sm text-[#1E1D1A] bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] focus:border-[#2C4033] focus:outline-none min-h-[44px]"
                   >
                     <option value="Indifférent (9h – 19h)">
                       Indifférent (9h – 19h)
@@ -463,7 +463,7 @@ export function VenirSection({
                 <div>
                   <label
                     htmlFor="rdv-message"
-                    className="block text-xs font-medium text-[#1E1D1B] mb-1.5"
+                    className="block text-xs font-medium text-[#1E1D1A] mb-1.5"
                   >
                     Message ou précisions (facultatif)
                   </label>
@@ -475,22 +475,22 @@ export function VenirSection({
                       setForm((prev) => ({...prev, message: e.target.value}))
                     }
                     placeholder="Parlez-nous brièvement de votre peau ou de vos disponibilités."
-                    className="w-full px-3.5 py-2.5 text-sm text-[#1E1D1B] bg-[#FAF9F6] border border-[#E3DFD7] rounded-md focus:border-[#2E4235] focus:outline-none resize-y"
+                    className="w-full px-3.5 py-2.5 text-sm text-[#1E1D1A] bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] focus:border-[#2C4033] focus:outline-none resize-y"
                   />
                 </div>
 
                 <div className="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-medium text-[#FAF9F6] bg-[#2E4235] rounded-md hover:bg-[#233329] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer"
+                    className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-medium text-[#FAF8F4] bg-[#2C4033] rounded-[2px] hover:bg-[#213127] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer"
                   >
                     Demander mon diagnostic gratuit
                   </button>
-                  <p className="text-xs text-[#5C5852]">
+                  <p className="text-xs text-[#5F5A52]">
                     Ou directement au{' '}
                     <a
                       href={SITE_DATA.site.contact.telephoneHref}
-                      className="font-medium text-[#1E1D1B] tabular-nums underline underline-offset-2"
+                      className="font-medium text-[#1E1D1A] tabular-nums underline underline-offset-2"
                     >
                       {SITE_DATA.site.contact.telephone}
                     </a>

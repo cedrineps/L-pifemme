@@ -77,9 +77,9 @@ export function BrandLogo({variant = 'header'}: BrandLogoProps) {
   if (variant === 'hero') {
     return (
       <div className="inline-flex items-center gap-3.5 mb-5">
-        <BrandMark className="w-11 h-11 text-[#2E4235] shrink-0" />
-        <div className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-[#1E1D1B] leading-none">
-          L’<span className="text-[#2E4235]">épi</span>femme
+        <BrandMark className="w-11 h-11 text-[#2C4033] shrink-0" />
+        <div className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-[#1E1D1A] leading-none">
+          L’<span className="text-[#2C4033]">épi</span>femme
         </div>
       </div>
     );
@@ -88,9 +88,9 @@ export function BrandLogo({variant = 'header'}: BrandLogoProps) {
   if (variant === 'footer') {
     return (
       <div className="inline-flex items-center gap-3">
-        <BrandMark className="w-10 h-10 text-[#2E4235] shrink-0" />
-        <span className="font-display text-2xl font-semibold tracking-tight text-[#1E1D1B] leading-none">
-          L’<span className="text-[#2E4235]">épi</span>femme
+        <BrandMark className="w-10 h-10 text-[#2C4033] shrink-0" />
+        <span className="font-display text-2xl font-semibold tracking-tight text-[#1E1D1A] leading-none">
+          L’<span className="text-[#2C4033]">épi</span>femme
         </span>
       </div>
     );
@@ -98,9 +98,9 @@ export function BrandLogo({variant = 'header'}: BrandLogoProps) {
 
   return (
     <span className="inline-flex items-center gap-2.5">
-      <BrandMark className="w-8 h-8 text-[#2E4235] shrink-0" />
-      <span className="font-display text-2xl sm:text-[1.65rem] font-semibold tracking-tight text-[#1E1D1B] leading-none">
-        L’<span className="text-[#2E4235]">épi</span>femme
+      <BrandMark className="w-8 h-8 text-[#2C4033] shrink-0" />
+      <span className="font-display text-2xl sm:text-[1.65rem] font-semibold tracking-tight text-[#1E1D1A] leading-none">
+        L’<span className="text-[#2C4033]">épi</span>femme
       </span>
     </span>
   );
