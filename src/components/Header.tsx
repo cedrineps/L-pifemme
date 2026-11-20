@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {Menu, X} from 'lucide-react';
+import {Menu, Phone, X} from 'lucide-react';
 import {SITE_DATA} from '@/src/data/content';
 import {BrandLogo} from '@/src/components/BrandLogo';
 
@@ -12,7 +12,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-[#FAF8F4]/95 backdrop-blur-sm border-b border-[#DDD6C9]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-6">
         {/* Zone 1: Brand mark + wordmark */}
         <a
           href="#haut"
@@ -25,7 +25,7 @@ export function Header() {
         {/* Zone 2: Single-line navigation links */}
         <nav
           aria-label="Navigation principale"
-          className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-normal text-[#5F5A52]"
+          className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-normal text-[#5F5A52]"
         >
           {SITE_DATA.nav.map((item) => (
             <a
@@ -38,11 +38,24 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Zone 3: 1 primary CTA + mobile menu toggle */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Direct phone CTA + primary booking CTA + mobile menu toggle */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <a
+            href={SITE_DATA.site.contact.telephoneHref}
+            aria-label={`Appeler l'institut au ${SITE_DATA.site.contact.telephone}`}
+            className="inline-flex items-center justify-center gap-2 px-3 sm:px-3.5 py-2.5 text-sm font-medium text-[#2C4033] border border-[#2C4033]/35 bg-[#FAF8F4] rounded-[2px] hover:border-[#2C4033] hover:bg-[#F2EDE4] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] tabular-nums"
+          >
+            <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span className="sm:hidden">Appeler</span>
+            <span className="hidden sm:inline lg:hidden xl:inline">
+              {SITE_DATA.site.contact.telephone}
+            </span>
+            <span className="hidden lg:inline xl:hidden">Appeler</span>
+          </a>
+
           <a
             href={`#${SITE_DATA.navCta.ancre}`}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-[#FAF8F4] bg-[#2C4033] rounded-[2px] hover:bg-[#213127] transition-colors duration-150 whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center px-4 xl:px-5 py-2.5 text-sm font-medium text-[#FAF8F4] bg-[#2C4033] rounded-[2px] hover:bg-[#213127] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px]"
           >
             {SITE_DATA.navCta.label}
           </a>
@@ -80,7 +93,15 @@ export function Header() {
                 {item.label}
               </a>
             ))}
-            <div className="pt-4">
+            <div className="pt-4 flex flex-col gap-2.5">
+              <a
+                href={SITE_DATA.site.contact.telephoneHref}
+                onClick={handleLinkClick}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#2C4033] border border-[#2C4033] bg-[#FAF8F4] rounded-[2px] hover:bg-[#F2EDE4] transition-colors tabular-nums"
+              >
+                <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Appeler · {SITE_DATA.site.contact.telephone}</span>
+              </a>
               <a
                 href={`#${SITE_DATA.navCta.ancre}`}
                 onClick={handleLinkClick}
