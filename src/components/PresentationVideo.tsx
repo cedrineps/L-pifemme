@@ -21,12 +21,14 @@ export function PresentationVideo() {
     return null;
   }
 
+  const baseUrl = import.meta.env.BASE_URL;
+
   return (
     <div className="mb-10 lg:mb-14">
       <div className="relative overflow-hidden rounded-[2px] border border-[#DDD6C9] bg-[#1E1D1A] aspect-video max-h-[480px] w-full">
         <video
           ref={videoRef}
-          src="/videos/epifemme-presentation.mp4?v=9"
+          src={`${baseUrl}videos/epifemme-presentation.mp4?v=9`}
           poster={SITE_DATA.photos.accueil.src}
           controls={hasStarted}
           playsInline
@@ -38,7 +40,7 @@ export function PresentationVideo() {
         >
           <track
             kind="captions"
-            src="/videos/epifemme-presentation.vtt"
+            src={`${baseUrl}videos/epifemme-presentation.vtt`}
             srcLang="fr"
             label="Français"
             default

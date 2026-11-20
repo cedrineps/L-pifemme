@@ -3,8 +3,16 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
+  const rawBase = process.env.VITE_BASE_PATH;
+  const buildBase = rawBase
+    ? rawBase.endsWith('/')
+      ? rawBase
+      : `${rawBase}/`
+    : './';
+
   return {
+    base: command === 'serve' ? '/' : buildBase,
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
