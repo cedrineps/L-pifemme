@@ -31,9 +31,11 @@ jobs:
       - name: Configuration GitHub Pages
         id: pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Installation des dépendances
-        run: npm install --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Compilation du site
         env:
