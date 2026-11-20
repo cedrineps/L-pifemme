@@ -72,10 +72,15 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[#5F5A52]">
-          <p>{SITE_DATA.footer.mentions}</p>
-          <p className="tabular-nums">
-            © {new Date().getFullYear()} {SITE_DATA.site.nom}
+        <div className="pt-6 flex flex-col gap-3 text-xs text-[#5F5A52]">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <p>{SITE_DATA.footer.mentions}</p>
+            <p className="tabular-nums">
+              © {new Date().getFullYear()} {SITE_DATA.site.nom}
+            </p>
+          </div>
+          <p className="text-[#5F5A52] italic">
+            {SITE_DATA.footer.exerciceScolaire}
           </p>
         </div>
       </div>

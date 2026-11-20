@@ -480,6 +480,8 @@ export const SITE_DATA = {
   },
   footer: {
     mentions: "L'épifemme, institut de soin. Nos soins ne remplacent pas un avis médical.",
+    exerciceScolaire:
+      'Site réalisé dans le cadre d’un exercice scolaire : toutes les données, coordonnées, avis et prestations présentés sur ce site sont entièrement fictifs.',
   },
   photos: {
     devanture: {
