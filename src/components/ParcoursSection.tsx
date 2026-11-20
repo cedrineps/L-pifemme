@@ -34,10 +34,10 @@ export function ParcoursSection({onSelectMomentForBooking}: ParcoursSectionProps
     <section id="parcours" className="py-16 lg:py-24 bg-[#F2EDE4] border-b border-[#DDD6C9]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <h2 className="font-display text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A]">
+          <h2 className="font-display text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A] lg:whitespace-pre-line">
             {SITE_DATA.parcours.titre}
           </h2>
-          <p className="mt-4 text-base text-[#5F5A52] leading-relaxed">
+          <p className="mt-4 text-base text-[#5F5A52] leading-relaxed lg:whitespace-pre-line">
             {SITE_DATA.parcours.intro}
           </p>
         </div>
@@ -85,7 +85,7 @@ export function ParcoursSection({onSelectMomentForBooking}: ParcoursSectionProps
               <p className="text-xs uppercase tracking-[0.12em] text-[#5F5A52]">
                 {current.label}
               </p>
-              <h3 className="mt-2 font-display text-2xl sm:text-3xl font-normal text-[#1E1D1A]">
+              <h3 className="mt-2 font-display text-2xl sm:text-3xl font-normal text-[#1E1D1A] lg:whitespace-pre-line">
                 {current.titre}
               </h3>
             </div>

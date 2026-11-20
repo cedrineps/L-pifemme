@@ -24,7 +24,7 @@ export function InstitutSection() {
             <h2 className="font-display text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A]">
               {SITE_DATA.institut.titre}
             </h2>
-            <p className="mt-4 text-base text-[#5F5A52] leading-relaxed max-w-[52ch]">
+            <p className="mt-4 text-base text-[#5F5A52] leading-relaxed max-w-[56ch] lg:whitespace-pre-line">
               {SITE_DATA.institut.texte}
             </p>
 

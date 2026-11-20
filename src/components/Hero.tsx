@@ -23,11 +23,11 @@ export function Hero() {
               <span>{SITE_DATA.site.adresse.ville}</span>
             </p>
 
-            <h1 className="font-display text-[clamp(2.5rem,4.4vw,4rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#1E1D1A]">
+            <h1 className="font-display text-[clamp(2.5rem,4.4vw,4rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#1E1D1A] lg:whitespace-pre-line">
               {SITE_DATA.hero.titre}
             </h1>
 
-            <p className="mt-6 text-base sm:text-[1.0625rem] leading-relaxed text-[#5F5A52] max-w-[52ch]">
+            <p className="mt-6 text-base sm:text-[1.0625rem] leading-relaxed text-[#5F5A52] max-w-[54ch] lg:whitespace-pre-line">
               {SITE_DATA.hero.texte}
             </p>
 

@@ -65,7 +65,7 @@ export function AvisSection() {
                   <time className="text-xs text-[#5F5A52]">{item.date}</time>
                 </div>
 
-                <h3 className="mt-4 font-display text-2xl font-normal text-[#1E1D1A] leading-snug">
+                <h3 className="mt-4 font-display text-2xl font-normal text-[#1E1D1A] leading-snug md:whitespace-pre-line">
                   {item.titre}
                 </h3>
 

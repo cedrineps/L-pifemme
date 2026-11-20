@@ -96,9 +96,9 @@ export const SITE_DATA = {
     ancre: 'venir',
   },
   hero: {
-    titre: 'Votre peau change. Nous avançons avec elle.',
+    titre: 'Votre peau change.\nNous avançons avec elle.',
     texte:
-      "L'épifemme accompagne la peau des femmes de l'adolescence à la ménopause, en tenant compte de chaque moment de vie : cycle, acné adulte, grossesse, changements hormonaux.",
+      "L'épifemme accompagne la peau des femmes de l'adolescence à la ménopause,\nen tenant compte de chaque moment de vie\u00A0: cycle, acné adulte, grossesse, changements hormonaux.",
     ctaPrincipal: {
       label: 'Réserver mon diagnostic gratuit',
       ancre: 'venir',
@@ -123,9 +123,9 @@ export const SITE_DATA = {
     ],
   },
   parcours: {
-    titre: 'Une peau, cinq moments de vie',
+    titre: 'Une peau,\ncinq moments de vie',
     intro:
-      "Une même peau n'a pas les mêmes besoins à 15 ans, à 32 ans, enceinte ou après la ménopause. Choisissez le moment qui vous ressemble.",
+      "Une même peau n'a pas les mêmes besoins à 15 ans, à 32 ans,\nenceinte ou après la ménopause. Choisissez le moment qui vous ressemble.",
     etapes: [
       {
         id: 'adolescence',
@@ -149,7 +149,7 @@ export const SITE_DATA = {
         id: 'trente-ans',
         numero: '03',
         label: 'Acné des 30 ans',
-        titre: "Des boutons à l'âge adulte, ce n'est pas une fatalité",
+        titre: "Des boutons à l'âge adulte,\nce n'est pas une fatalité",
         peau: 'L’acné adulte surprend, surtout quand la peau est à la fois marquée et déshydratée.',
         nous: 'Nous cherchons ce qui entretient les imperfections, apaisons la peau et choisissons des soins qui nettoient sans dessécher.',
         note: 'En cas d’acné sévère ou de doute, nous vous orientons vers un dermatologue.',
@@ -175,9 +175,9 @@ export const SITE_DATA = {
     ] as ParcoursStep[],
   },
   diagnostic: {
-    titre: 'Le diagnostic est offert. Les suivis aussi.',
+    titre: 'Le diagnostic est offert.\nLes suivis aussi.',
     texte:
-      "Parce qu'une bonne routine commence par bien connaître sa peau, nous ne faisons jamais payer l'analyse. Vous revenez aussi souvent que nécessaire, à votre rythme.",
+      "Parce qu'une bonne routine commence par bien connaître sa peau,\nnous ne faisons jamais payer l'analyse. Vous revenez aussi souvent que nécessaire,\nà votre rythme.",
     etapes: [
       {
         numero: '01',
@@ -209,7 +209,7 @@ export const SITE_DATA = {
   institut: {
     titre: 'Un accueil qui prend le temps',
     texte:
-      'Dès la porte, on vous reçoit avec le sourire, on vous explique, on vous écoute. Vous êtes attendue, jamais pressée.',
+      'Dès la porte, on vous reçoit avec le sourire,\non vous explique, on vous écoute. Vous êtes attendue, jamais pressée.',
     points: [
       'Un accueil professionnel, chaleureux et attentif',
       'Des plantes, des matières naturelles, une lumière douce',
@@ -217,9 +217,9 @@ export const SITE_DATA = {
     ],
   },
   soins: {
-    titre: "Une cabine douce, loin de l'ambiance médicale",
+    titre: "Une cabine douce,\nloin de l'ambiance médicale",
     texte:
-      'Lumière chaude, lignes épurées, linge moelleux. Le soin est un vrai moment pour vous, pensé comme un cocon.',
+      'Lumière chaude, lignes épurées, linge moelleux.\nLe soin est un vrai moment pour vous, pensé comme un cocon.',
     liste: [
       {
         id: 'soin-personnalise',
@@ -397,7 +397,8 @@ export const SITE_DATA = {
       {
         id: 'allergies',
         numero: '01',
-        question: 'Je suis allergique à beaucoup de produits, quelles alternatives ?',
+        question:
+          'Je suis allergique à beaucoup de produits,\nquelles alternatives\u00A0?',
         reponse:
           'Lors du diagnostic gratuit, nous passons en revue vos réactions passées et la composition de votre routine actuelle afin d’écarter les ingrédients ou parfums susceptibles d’irriter votre peau. Nous privilégions des formules courtes, douces et ciblées sur l’essentiel, avec des gestes simples et respectueux de la barrière cutanée. En cas d’allergies sévères ou de réactions persistantes, nous vous orientons vers un dermatologue ou un médecin.',
       },
@@ -405,14 +406,14 @@ export const SITE_DATA = {
         id: 'plus-value',
         numero: '02',
         question:
-          'Quelle plus value de votre produit comparé aux autres du commerce ?',
+          'Quelle plus value de votre produit comparé aux autres du commerce\u00A0?',
         reponse:
-          'Aucun produit L’épifemme ne peut être acheté sans consultation préalable : contrairement au commerce où l’on choisit un soin seul, nos huiles et crèmes (100 % vegan et sans tests sur les animaux) ont été créées avec des médecins et sont sélectionnées uniquement en fonction des résultats de votre diagnostic gratuit, puis réajustées lors des suivis.',
+          'Aucun produit L’épifemme ne peut être acheté sans consultation préalable\u00A0: contrairement au commerce où l’on choisit un soin seul, nos huiles et crèmes (100 % vegan et sans tests sur les animaux) ont été créées avec des médecins et sont sélectionnées uniquement en fonction des résultats de votre diagnostic gratuit, puis réajustées lors des suivis.',
       },
       {
         id: 'changement-produits',
         numero: '03',
-        question: 'Quand savoir que mes produits ne me conviennent plus ?',
+        question: 'Quand savoir que mes produits ne me conviennent plus\u00A0?',
         reponse:
           'Des tiraillements après le nettoyage, des rougeurs inhabituelles, une peau qui brille plus vite ou au contraire reste inconfortable en fin de journée sont des signaux courants. Comme votre peau change avec les saisons, le cycle, le stress, une grossesse ou les variations hormonales, une routine efficace hier peut devenir inadaptée aujourd’hui. Dès que vous ressentez ce décalage, un diagnostic de suivi offert permet de faire le point et d’ajuster vos soins.',
       },
@@ -420,7 +421,7 @@ export const SITE_DATA = {
         id: 'supervision-medicale',
         numero: '04',
         question:
-          'Vos produits et protocoles sont-ils élaborés et testés avec une équipe médicale ?',
+          'Vos produits et protocoles sont-ils élaborés et testés avec une équipe médicale\u00A0?',
         reponse:
           'Oui. L’ensemble de nos huiles, crèmes et compléments alimentaires, ainsi que tous nos protocoles en cabine et à domicile, sont créés sous la supervision d’une équipe médicale. Chaque formule et chaque protocole font l’objet de tests rigoureux de tolérance et de sécurité — strictement sans essais sur les animaux, conformément à nos engagements Vegan et PETA — et ne sont délivrés qu’à l’issue de votre consultation préalable.',
       },
@@ -438,7 +439,7 @@ export const SITE_DATA = {
         profil: '31 ans · Peau mixte, acné adulte · Serris',
         date: '14 février 2026',
         note: 4,
-        titre: 'Un bilan honnête, sans vente forcée',
+        titre: 'Un bilan honnête,\nsans vente forcée',
         temoignage:
           'À 31 ans, je ne comprenais plus l’apparition d’imperfections sur une peau pourtant déshydratée. Le diagnostic gratuit a duré quarante minutes avec une vraie écoute, sans chercher à me vendre quoi que ce soit sur le moment. Après trois séances douces et l’huile rééquilibrante choisie selon mon bilan, ma peau s’est nettement apaisée.',
       },

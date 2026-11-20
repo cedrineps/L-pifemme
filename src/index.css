@@ -35,8 +35,11 @@
 
   h1,
   h2,
-  h3 {
-    text-wrap: balance;
+  h3,
+  p,
+  blockquote,
+  li {
+    text-wrap: pretty;
   }
 
   :focus-visible {
