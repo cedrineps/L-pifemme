@@ -85,7 +85,7 @@ export function ParcoursSection({onSelectMomentForBooking}: ParcoursSectionProps
               <p className="text-xs uppercase tracking-[0.12em] text-[#5F5A52]">
                 {current.label}
               </p>
-              <h3 className="mt-2 font-display text-2xl sm:text-3xl font-normal text-[#1E1D1A] lg:whitespace-pre-line">
+              <h3 className="mt-2 font-display text-2xl sm:text-3xl font-normal text-[#1E1D1A]">
                 {current.titre}
               </h3>
             </div>

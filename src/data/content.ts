@@ -155,7 +155,7 @@ export const SITE_DATA = {
         id: 'trente-ans',
         numero: '03',
         label: 'Acné des 30 ans',
-        titre: "Des boutons à l'âge adulte,\nce n'est pas une fatalité",
+        titre: "Des boutons à l'âge adulte, ce n'est pas une fatalité",
         peau: 'L’acné adulte surprend, surtout quand la peau est à la fois marquée et déshydratée.',
         nous: 'Nous cherchons ce qui entretient les imperfections, apaisons la peau et choisissons des soins qui nettoient sans dessécher.',
         note: 'En cas d’acné sévère ou de doute, nous vous orientons vers un dermatologue.',
@@ -418,7 +418,7 @@ export const SITE_DATA = {
         id: 'allergies',
         numero: '01',
         question:
-          'Je suis allergique à beaucoup de produits,\nquelles alternatives\u00A0?',
+          'Je suis allergique à beaucoup de produits, quelles alternatives\u00A0?',
         reponse:
           'Lors du diagnostic gratuit, nous passons en revue vos réactions passées et la composition de votre routine actuelle afin d’écarter les ingrédients ou parfums susceptibles d’irriter votre peau. Nous privilégions des formules courtes, douces et ciblées sur l’essentiel, avec des gestes simples et respectueux de la barrière cutanée. En cas d’allergies sévères ou de réactions persistantes, nous vous orientons vers un dermatologue ou un médecin.',
       },

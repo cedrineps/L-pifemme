@@ -55,7 +55,7 @@ export function FaqSection() {
                         onClick={() => toggleItem(item.id)}
                         className="w-full py-5 text-left flex items-start justify-between gap-4 min-h-[44px] group cursor-pointer"
                       >
-                        <span className="font-display text-xl sm:text-[1.35rem] font-medium text-[#1E1D1A] group-hover:text-[#2C4033] transition-colors duration-150 lg:whitespace-pre-line">
+                        <span className="font-display text-xl sm:text-[1.35rem] font-medium text-[#1E1D1A] group-hover:text-[#2C4033] transition-colors duration-150">
                           {item.question}
                         </span>
                         {isOpen ? (

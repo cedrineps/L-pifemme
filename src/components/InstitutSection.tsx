@@ -21,7 +21,7 @@ export function InstitutSection() {
 
           {/* Editorial copy */}
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <h2 className="font-display text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A]">
+            <h2 className="font-display text-[clamp(1.5rem,2.75vw,2.4rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A] whitespace-nowrap">
               {SITE_DATA.institut.titre}
             </h2>
             <p className="mt-4 text-base text-[#5F5A52] leading-relaxed max-w-[56ch]">
