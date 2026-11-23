@@ -19,7 +19,7 @@ export function SoinsSection({onSelectSoinForBooking}: SoinsSectionProps) {
               <h2 className="font-display text-[clamp(2.1rem,3.4vw,2.85rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A] lg:whitespace-pre-line">
                 {SITE_DATA.soins.titre}
               </h2>
-              <p className="mt-4 text-base text-[#5F5A52] leading-relaxed lg:whitespace-pre-line">
+              <p className="mt-4 text-base text-[#5F5A52] leading-relaxed">
                 {SITE_DATA.soins.texte}
               </p>
 

@@ -1,4 +1,4 @@
-import devantureImg from '@/src/assets/images/epifemme_devanture_1794564342905.jpg';
+import devantureImg from '@/src/assets/images/epifemme_devanture_fr_1795173481521.jpg';
 import diagnosticImg from '@/src/assets/images/epifemme_diagnostic_1794564343012.jpg';
 import accueilImg from '@/src/assets/images/epifemme_accueil_1794564343469.jpg';
 import soinImg from '@/src/assets/images/epifemme_soin_1794564343946.jpg';
@@ -16,7 +16,13 @@ export interface NavItem {
 }
 
 export interface ParcoursStep {
-  id: 'adolescence' | 'cycle' | 'trente-ans' | 'grossesse' | 'menopause';
+  id:
+    | 'adolescence'
+    | 'cycle'
+    | 'trente-ans'
+    | 'grossesse'
+    | 'menopause'
+    | 'post-menopause';
   numero: string;
   label: string;
   titre: string;
@@ -98,7 +104,7 @@ export const SITE_DATA = {
   hero: {
     titre: 'Votre peau change.\nNous avançons avec elle.',
     texte:
-      "L'épifemme accompagne la peau des femmes de l'adolescence à la ménopause,\nen tenant compte de chaque moment de vie\u00A0: cycle, acné adulte, grossesse, changements hormonaux.",
+      "L'épifemme accompagne la peau des femmes de l'adolescence à la ménopause, en tenant compte de chaque moment de vie\u00A0: cycle, acné adulte, grossesse, changements hormonaux.",
     ctaPrincipal: {
       label: 'Réserver mon diagnostic gratuit',
       ancre: 'venir',
@@ -123,9 +129,9 @@ export const SITE_DATA = {
     ],
   },
   parcours: {
-    titre: 'Une peau,\ncinq moments de vie',
+    titre: 'Une peau,\nsix moments de vie',
     intro:
-      "Une même peau n'a pas les mêmes besoins à 15 ans, à 32 ans,\nenceinte ou après la ménopause. Choisissez le moment qui vous ressemble.",
+      "Une même peau n'a pas les mêmes besoins à 15 ans, à 32 ans, enceinte, à la ménopause ou plus tard. Choisissez le moment qui vous ressemble.",
     etapes: [
       {
         id: 'adolescence',
@@ -172,18 +178,27 @@ export const SITE_DATA = {
         nous: 'Nous misons sur la nutrition, le confort et des gestes adaptés pour que la peau reste agréable au quotidien.',
         note: 'Un moment de vie à accompagner avec douceur, pas à corriger.',
       },
+      {
+        id: 'post-menopause',
+        numero: '06',
+        label: 'Peaux matures',
+        titre: 'Préserver la souplesse et l’éclat des peaux matures',
+        peau: 'Après la ménopause, la peau devient plus fine, plus sèche et plus sensible aux variations du quotidien.',
+        nous: 'Nous renforçons la barrière cutanée avec des soins nourrissants, des formules riches en lipides et des compléments adaptés à votre bilan.',
+        note: 'Prendre soin de sa peau à chaque âge, avec justesse et confort.',
+      },
     ] as ParcoursStep[],
   },
   diagnostic: {
     titre: 'Le diagnostic est offert.\nLes suivis aussi.',
     texte:
-      "Parce qu'une bonne routine commence par bien connaître sa peau,\nnous ne faisons jamais payer l'analyse. Vous revenez aussi souvent que nécessaire,\nà votre rythme.",
+      "Parce qu'une bonne routine commence par bien connaître sa peau, nous ne faisons jamais payer l'analyse. Réalisé selon des protocoles travaillés sous supervision médicale, ce bilan vous permet de revenir aussi souvent que nécessaire, à votre rythme.",
     etapes: [
       {
         numero: '01',
         titre: 'Premier diagnostic',
         texte:
-          'Nous analysons votre type de peau, écoutons votre moment de vie et faisons le point sur votre routine actuelle.',
+          'Nous analysons votre type de peau selon un protocole établi sous supervision médicale, écoutons votre moment de vie et faisons le point sur votre routine actuelle.',
       },
       {
         numero: '02',
@@ -199,7 +214,12 @@ export const SITE_DATA = {
     ] as DiagnosticStep[],
     gratuit: {
       titre: 'Offert',
-      items: ['Diagnostic initial', 'Diagnostics de suivi', 'Conseils personnalisés'],
+      items: [
+        'Diagnostic initial',
+        'Diagnostics de suivi',
+        'Protocoles sous supervision médicale',
+        'Conseils personnalisés',
+      ],
     },
     payant: {
       titre: 'À votre choix',
@@ -209,7 +229,7 @@ export const SITE_DATA = {
   institut: {
     titre: 'Un accueil qui prend le temps',
     texte:
-      'Dès la porte, on vous reçoit avec le sourire,\non vous explique, on vous écoute. Vous êtes attendue, jamais pressée.',
+      'Dès la porte, on vous reçoit avec le sourire, on vous explique, on vous écoute. Vous êtes attendue, jamais pressée.',
     points: [
       'Un accueil professionnel, chaleureux et attentif',
       'Des plantes, des matières naturelles, une lumière douce',
@@ -217,9 +237,9 @@ export const SITE_DATA = {
     ],
   },
   soins: {
-    titre: "Une cabine douce,\nloin de l'ambiance médicale",
+    titre: 'Une cabine douce,\ndans un environnement apaisant',
     texte:
-      'Lumière chaude, lignes épurées, linge moelleux.\nLe soin est un vrai moment pour vous, pensé comme un cocon.',
+      'Lumière chaude, lignes épurées, linge moelleux. Le soin est un vrai moment pour vous, pensé comme un cocon.',
     liste: [
       {
         id: 'soin-personnalise',
@@ -248,7 +268,7 @@ export const SITE_DATA = {
   produits: {
     titre: 'Huiles, crèmes et compléments alimentaires L’épifemme',
     intro:
-      'Deux huiles, trois crèmes et des compléments alimentaires adaptés à chaque type de peau (sèches, grasses, à tendance atopique, mixtes, sensibles ou matures), élaborés avec des médecins selon des protocoles travaillés avec eux. Aucun produit n’est vendu sans consultation préalable : votre soin est choisi uniquement d’après les résultats de votre diagnostic gratuit.',
+      'Élaborés avec des médecins pour chaque type de peau, nos huiles, crèmes et compléments sont délivrés uniquement après votre diagnostic gratuit.',
     consultationNote:
       'Délivrance uniquement après consultation préalable : huiles, crèmes et compléments alimentaires ne peuvent pas être achetés sans bilan. Ils sont choisis sur mesure selon les résultats de votre diagnostic de peau.',
     garanties: [

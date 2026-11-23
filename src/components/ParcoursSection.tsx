@@ -37,7 +37,7 @@ export function ParcoursSection({onSelectMomentForBooking}: ParcoursSectionProps
           <h2 className="font-display text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A] lg:whitespace-pre-line">
             {SITE_DATA.parcours.titre}
           </h2>
-          <p className="mt-4 text-base text-[#5F5A52] leading-relaxed lg:whitespace-pre-line">
+          <p className="mt-4 text-base text-[#5F5A52] leading-relaxed">
             {SITE_DATA.parcours.intro}
           </p>
         </div>
@@ -46,7 +46,7 @@ export function ParcoursSection({onSelectMomentForBooking}: ParcoursSectionProps
         <div className="mt-10">
           <div
             role="tablist"
-            aria-label="Les cinq moments de vie de la peau"
+            aria-label="Les six moments de vie de la peau"
             className="flex items-center gap-6 sm:gap-8 overflow-x-auto border-b border-[#DDD6C9] -mx-4 px-4 sm:mx-0 sm:px-0"
           >
             {etapes.map((etape, index) => {
