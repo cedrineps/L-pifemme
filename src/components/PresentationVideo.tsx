@@ -28,9 +28,10 @@ export function PresentationVideo({
 }: PresentationVideoProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const hasAttemptedAutoplayRef = useRef(false);
+  const hasStartedAutoplayRef = useRef(false);
+  const userPausedRef = useRef(false);
   const [isMuted, setIsMuted] = useState(true);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [hasEnded, setHasEnded] = useState(false);
   const [showEndChoices, setShowEndChoices] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -38,12 +39,17 @@ export function PresentationVideo({
   const [duration, setDuration] = useState(0);
   const [hasError, setHasError] = useState(false);
 
-  useEffect(() => {
+  const tryInitialAutoplay = () => {
     const el = videoRef.current;
-    if (!el || hasAttemptedAutoplayRef.current) return;
-    hasAttemptedAutoplayRef.current = true;
+    if (
+      !el ||
+      hasStartedAutoplayRef.current ||
+      userPausedRef.current ||
+      el.ended
+    ) {
+      return;
+    }
 
-    // Auto-lecture unique au premier passage, son coupé par défaut, sans boucle
     el.loop = false;
     el.defaultMuted = true;
     el.muted = true;
@@ -52,17 +58,25 @@ export function PresentationVideo({
       el.textTracks[0].mode = 'showing';
     }
 
-    if (Number.isFinite(el.duration) && el.duration > 0) {
-      setDuration(el.duration);
-    }
-
     el.play()
       .then(() => {
+        hasStartedAutoplayRef.current = true;
         setIsPlaying(true);
       })
       .catch(() => {
         setIsPlaying(false);
       });
+  };
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+
+    if (Number.isFinite(el.duration) && el.duration > 0) {
+      setDuration(el.duration);
+    }
+
+    tryInitialAutoplay();
   }, []);
 
   useEffect(() => {
@@ -102,15 +116,20 @@ export function PresentationVideo({
     if (!el) return;
 
     if (el.paused) {
+      userPausedRef.current = false;
       if (el.ended || hasEnded) {
         handleReplay();
         return;
       }
       setShowEndChoices(false);
       el.play()
-        .then(() => setIsPlaying(true))
+        .then(() => {
+          hasStartedAutoplayRef.current = true;
+          setIsPlaying(true);
+        })
         .catch(() => {});
     } else {
+      userPausedRef.current = true;
       el.pause();
       setIsPlaying(false);
     }
@@ -197,7 +216,7 @@ export function PresentationVideo({
         <div className={stageClass}>
           <video
             ref={videoRef}
-            src="/videos/epifemme-presentation.mp4?v=15"
+            src="/videos/epifemme-presentation.mp4?v=16"
             poster={SITE_DATA.photos.devanture.src}
             autoPlay
             loop={false}
@@ -207,8 +226,10 @@ export function PresentationVideo({
             onClick={togglePlay}
             onLoadedMetadata={syncDuration}
             onDurationChange={syncDuration}
+            onCanPlay={tryInitialAutoplay}
             onTimeUpdate={syncTime}
             onPlay={() => {
+              hasStartedAutoplayRef.current = true;
               setIsPlaying(true);
               setHasEnded(false);
               setShowEndChoices(false);
