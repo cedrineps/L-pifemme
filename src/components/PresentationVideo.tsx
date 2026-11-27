@@ -180,16 +180,16 @@ export function PresentationVideo({
   const maxDuration = duration || 19.4;
 
   const frameClass = isFullscreen
-    ? 'flex flex-col w-screen h-screen bg-[#1E1D1A]'
+    ? 'flex flex-col w-screen h-screen bg-[#CFC4B4]'
     : fullBleed
-      ? 'overflow-hidden border-y border-[#DDD6C9] bg-[#1E1D1A]'
-      : 'overflow-hidden rounded-[2px] border border-[#DDD6C9] bg-[#1E1D1A]';
+      ? 'overflow-hidden border-y border-[#DDD6C9] bg-[#CFC4B4]'
+      : 'overflow-hidden rounded-[2px] border border-[#DDD6C9] bg-[#CFC4B4]';
 
   const stageClass = isFullscreen
-    ? 'relative w-full flex-1 min-h-0'
+    ? 'relative w-full flex-1 min-h-0 bg-[#CFC4B4]'
     : fullBleed
-      ? 'relative w-full aspect-video sm:aspect-auto sm:h-[calc(100svh-12.5rem)] sm:min-h-[380px] sm:max-h-[820px]'
-      : 'relative aspect-video w-full';
+      ? 'relative w-full aspect-video sm:aspect-auto sm:h-[calc(100svh-12.5rem)] sm:min-h-[380px] sm:max-h-[820px] bg-[#CFC4B4]'
+      : 'relative aspect-video w-full bg-[#CFC4B4]';
 
   return (
     <figure className={`flex flex-col ${className}`}>
@@ -233,7 +233,7 @@ export function PresentationVideo({
           </video>
 
           {showEndChoices && !isPlaying && (
-            <div className="absolute inset-0 bg-[#1E1D1A]/70 flex flex-col items-center justify-center gap-3 px-4 text-center">
+            <div className="absolute inset-0 bg-[#3A352F]/70 flex flex-col items-center justify-center gap-3 px-4 text-center">
               <p className="text-xs uppercase tracking-[0.12em] text-[#FAF8F4]/85">
                 Présentation terminée
               </p>
