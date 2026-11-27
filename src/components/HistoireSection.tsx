@@ -1,5 +1,6 @@
 import {SITE_DATA} from '@/src/data/content';
 import {ResilientImage} from '@/src/components/ResilientImage';
+import {SocialLinks} from '@/src/components/SocialLinks';
 
 export function HistoireSection() {
   const {histoire} = SITE_DATA;
@@ -7,13 +8,13 @@ export function HistoireSection() {
   return (
     <section
       id="histoire"
-      className="py-16 lg:py-24 bg-[#FAF8F4] border-b border-[#DDD6C9]"
+      className="py-16 lg:py-24 bg-[#F2EDE4] border-b border-[#DDD6C9]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Colonne gauche : portrait de la créatrice, citation et engagements */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="bg-[#F2EDE4] border border-[#DDD6C9] rounded-[2px] p-6 sm:p-8">
+            <div className="bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] p-6 sm:p-8">
               <div>
                 <p className="text-xs uppercase tracking-[0.12em] font-medium text-[#2C4033]">
                   {histoire.fondatrice.role}
@@ -85,13 +86,15 @@ export function HistoireSection() {
               </div>
             </div>
 
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-5">
               <a
                 href="#venir"
                 className="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-[#FAF8F4] bg-[#2C4033] rounded-[2px] hover:bg-[#213127] transition-colors duration-150 whitespace-nowrap min-h-[44px]"
               >
                 Venir découvrir l’institut à Serris
               </a>
+
+              <SocialLinks variant="editorial" />
             </div>
           </div>
         </div>

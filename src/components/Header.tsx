@@ -25,7 +25,7 @@ export function Header() {
         {/* Zone 2: Single-line navigation links */}
         <nav
           aria-label="Navigation principale"
-          className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-sm font-normal text-[#5F5A52]"
+          className="hidden lg:flex items-center gap-2.5 xl:gap-4 text-[13px] xl:text-sm font-normal text-[#5F5A52]"
         >
           {SITE_DATA.nav.map((item) => (
             <a

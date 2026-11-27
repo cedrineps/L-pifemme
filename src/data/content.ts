@@ -79,6 +79,13 @@ export interface HistoireQuestion {
   reponse: string;
 }
 
+export interface SocialItem {
+  id: 'instagram' | 'facebook';
+  nom: string;
+  identifiant: string;
+  url: string;
+}
+
 export const SITE_DATA = {
   site: {
     nom: "L'épifemme",
@@ -94,15 +101,30 @@ export const SITE_DATA = {
       email: 'accueil@lepifemme.com',
       horaires: 'Lundi au vendredi, de 9h à 19h',
     },
+    reseaux: [
+      {
+        id: 'instagram',
+        nom: 'Instagram',
+        identifiant: '@lepifemme.serris',
+        url: 'https://www.instagram.com/',
+      },
+      {
+        id: 'facebook',
+        nom: 'Facebook',
+        identifiant: "L'épifemme Serris",
+        url: 'https://www.facebook.com/',
+      },
+    ] as SocialItem[],
   },
   nav: [
+    {label: 'Histoire', ancre: 'histoire'},
     {label: 'Votre parcours', ancre: 'parcours'},
     {label: 'Diagnostic gratuit', ancre: 'diagnostic'},
     {label: 'Les soins', ancre: 'soins'},
     {label: 'Produits', ancre: 'produits'},
     {label: 'FAQ', ancre: 'faq'},
     {label: 'Avis', ancre: 'avis'},
-    {label: 'Histoire', ancre: 'histoire'},
+    {label: 'Newsletter', ancre: 'newsletter'},
   ] as NavItem[],
   navCta: {
     label: 'Prendre rendez-vous',
@@ -556,6 +578,25 @@ export const SITE_DATA = {
     rdvTitre: 'Réserver votre diagnostic gratuit',
     rdvTexte:
       'Le premier rendez-vous est offert. Appelez-nous ou écrivez-nous, nous trouvons ensemble le créneau qui vous convient.',
+  },
+  newsletter: {
+    surtitre: 'Newsletter',
+    titre: 'Recevoir nos conseils peau,\nau fil des saisons',
+    texte:
+      'Une fois par mois, recevez nos repères pour adapter votre routine aux changements de saison, au cycle ou aux évolutions de votre peau, sans publicité excessive.',
+    points: [
+      'Conseils pratiques et doux adaptés à chaque moment de vie',
+      'Nouveautés de l’institut à Serris et temps forts bien-être',
+      'Désinscription libre en un clic à tout moment',
+    ],
+    formTitre: 'S’inscrire par e-mail',
+    formTexte:
+      'Indiquez votre adresse e-mail pour recevoir la prochaine lettre de L’épifemme.',
+    emailLabel: 'Votre adresse e-mail *',
+    emailPlaceholder: 'nom@exemple.fr',
+    ctaLabel: 'M’inscrire',
+    rgpdNote:
+      'Votre adresse e-mail est uniquement utilisée pour l’envoi de notre lettre mensuelle.',
   },
   footer: {
     mentions: "L'épifemme, institut de soin. Nos soins ne remplacent pas un avis médical.",

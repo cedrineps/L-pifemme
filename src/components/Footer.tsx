@@ -1,8 +1,10 @@
 import {SITE_DATA} from '@/src/data/content';
 import {BrandLogo} from '@/src/components/BrandLogo';
+import {SocialLinks} from '@/src/components/SocialLinks';
 
 export function Footer() {
   const footerLinks = [
+    {label: 'Histoire', ancre: 'histoire'},
     {label: 'Votre parcours', ancre: 'parcours'},
     {label: 'Diagnostic gratuit', ancre: 'diagnostic'},
     {label: "L'institut", ancre: 'institut'},
@@ -10,7 +12,7 @@ export function Footer() {
     {label: 'Produits', ancre: 'produits'},
     {label: 'Questions fréquentes', ancre: 'faq'},
     {label: 'Avis', ancre: 'avis'},
-    {label: 'Histoire', ancre: 'histoire'},
+    {label: 'Newsletter', ancre: 'newsletter'},
     {label: 'Nous trouver', ancre: 'venir'},
   ];
 
@@ -29,6 +31,7 @@ export function Footer() {
             <p className="mt-3 text-sm text-[#5F5A52] max-w-sm">
               {SITE_DATA.site.signature}
             </p>
+            <SocialLinks variant="footer" className="mt-5" />
           </div>
 
           <div className="md:col-span-4 space-y-1.5 text-sm text-[#5F5A52]">
