@@ -13,6 +13,7 @@ import {SoinsSection} from '@/src/components/SoinsSection';
 import {ProduitsSection} from '@/src/components/ProduitsSection';
 import {FaqSection} from '@/src/components/FaqSection';
 import {AvisSection} from '@/src/components/AvisSection';
+import {HistoireSection} from '@/src/components/HistoireSection';
 import {VenirSection} from '@/src/components/VenirSection';
 import {Footer} from '@/src/components/Footer';
 
@@ -55,6 +56,7 @@ export default function App() {
         />
         <FaqSection />
         <AvisSection />
+        <HistoireSection />
         <VenirSection
           selectedMoment={momentSelection}
           selectedSoin={soinSelection}

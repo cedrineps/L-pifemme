@@ -73,6 +73,12 @@ export interface AvisItem {
   temoignage: string;
 }
 
+export interface HistoireQuestion {
+  id: string;
+  question: string;
+  reponse: string;
+}
+
 export const SITE_DATA = {
   site: {
     nom: "L'épifemme",
@@ -96,6 +102,7 @@ export const SITE_DATA = {
     {label: 'Produits', ancre: 'produits'},
     {label: 'FAQ', ancre: 'faq'},
     {label: 'Avis', ancre: 'avis'},
+    {label: 'Histoire', ancre: 'histoire'},
   ] as NavItem[],
   navCta: {
     label: 'Prendre rendez-vous',
@@ -486,6 +493,58 @@ export const SITE_DATA = {
           'Avec la ménopause, ma peau tirait en permanence et marquait la fatigue. J’ai apprécié la douceur de l’accueil à Serris et le fait d’ajuster le rythme selon mes besoins réels. L’association du soin nourrissant en cabine, de l’huile nutri-réparatrice et des compléments alimentaires m’a redonné souplesse et confort.',
       },
     ] as AvisItem[],
+  },
+  histoire: {
+    surtitre: 'Notre histoire',
+    titre: "Aider chaque femme à s'accepter,\nloin des injonctions",
+    intro:
+      "L'épifemme est née d'une volonté simple : aider la peau des femmes pour qu'elles s'acceptent loin des injonctions et des produits génériques, tout en s'offrant un moment de bien-être et de détente à bas prix.",
+    piliers: [
+      {
+        titre: 'Loin des injonctions',
+        texte:
+          'Accompagner la peau réelle de chaque femme sans jamais imposer de standards irréalistes.',
+      },
+      {
+        titre: 'Loin des produits génériques',
+        texte:
+          'Remplacer les formules standardisées par un diagnostic gratuit et des soins adaptés à chaque moment de vie.',
+      },
+      {
+        titre: 'Bien-être et détente à bas prix',
+        texte:
+          'Rendre le soin en cabine, l’écoute et la sérénité accessibles à toutes sans dépasser son budget.',
+      },
+    ],
+    fondatrice: {
+      photo: '/assets/aistudio/Capture_d_e_cran_2025-05-13_a__12.08.22_14c662e0.png',
+      alt: "Portrait de la créatrice de L'épifemme",
+      role: 'La créatrice de la marque',
+      institut: "Fondatrice de L'épifemme",
+      citation:
+        'Je voulais un lieu bienveillant où chaque femme s’offre un moment de détente pour sa peau, sans pression esthétique ni produits génériques.',
+    },
+    interviewTitre: 'Interview de la créatrice',
+    interview: [
+      {
+        id: 'pourquoi-epifemme',
+        question: 'Pourquoi avoir voulu créer L’épifemme\u00A0?',
+        reponse:
+          'J’ai voulu répondre aux injonctions permanentes qui font culpabiliser les femmes dès que leur peau change, marque ou réagit. L’épifemme aide chaque femme à comprendre sa peau et à s’accepter telle qu’elle est, de l’adolescence jusqu’après la ménopause, avec douceur et écoute.',
+      },
+      {
+        id: 'loin-generiques',
+        question: 'Pourquoi refuser les produits génériques du commerce\u00A0?',
+        reponse:
+          'Une peau n’a rien de générique : elle évolue avec le cycle, la grossesse, le stress ou les variations hormonales. Plutôt que de vendre des soins universels inefficaces ou trop agressifs, nous partons toujours d’un diagnostic gratuit et de protocoles ciblés élaborés avec des médecins.',
+      },
+      {
+        id: 'detente-bas-prix',
+        question: 'Comment concilier bien-être en cabine et bas prix\u00A0?',
+        reponse:
+          'S’offrir un vrai moment de bien-être et de détente ne doit pas rester un luxe. C’est pour cela que nos diagnostics et suivis sont gratuits, et que nous avons pensé nos soins et nos formules à bas prix pour que prendre soin de sa peau reste un plaisir accessible.',
+      },
+    ] as HistoireQuestion[],
   },
   venir: {
     titre: 'Nous trouver',
