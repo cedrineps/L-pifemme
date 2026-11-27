@@ -14,23 +14,23 @@ export function HistoireSection() {
           {/* Colonne gauche : portrait de la créatrice, citation et engagements */}
           <div className="lg:col-span-5 space-y-8">
             <div className="bg-[#F2EDE4] border border-[#DDD6C9] rounded-[2px] p-6 sm:p-8">
-              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-6 items-start sm:items-end lg:items-start xl:items-end">
+              <div>
+                <p className="text-xs uppercase tracking-[0.12em] font-medium text-[#2C4033]">
+                  {histoire.fondatrice.role}
+                </p>
+                <p className="mt-1.5 font-display text-2xl font-normal text-[#1E1D1A] leading-snug">
+                  {histoire.fondatrice.institut}
+                </p>
+              </div>
+
+              <div className="mt-5">
                 <ResilientImage
                   src={histoire.fondatrice.photo}
                   alt={histoire.fondatrice.alt}
                   priority
-                  className="w-[213px] shrink-0"
+                  className="w-[213px]"
                   imgClassName="aspect-[158/193] object-cover object-top"
                 />
-
-                <div>
-                  <p className="text-xs uppercase tracking-[0.12em] font-medium text-[#2C4033]">
-                    {histoire.fondatrice.role}
-                  </p>
-                  <p className="mt-1.5 font-display text-2xl font-normal text-[#1E1D1A] leading-snug">
-                    {histoire.fondatrice.institut}
-                  </p>
-                </div>
               </div>
 
               <blockquote className="mt-6 pt-5 border-t border-[#DDD6C9] font-display italic text-lg text-[#5F5A52] leading-relaxed">
