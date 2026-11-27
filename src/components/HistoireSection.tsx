@@ -14,7 +14,7 @@ export function HistoireSection() {
           {/* Colonne gauche : portrait de la créatrice, citation et engagements */}
           <div className="lg:col-span-5 space-y-8">
             <div className="bg-[#F2EDE4] border border-[#DDD6C9] rounded-[2px] p-6 sm:p-8">
-              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-6 items-start">
+              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-6 items-start sm:items-end lg:items-start xl:items-end">
                 <ResilientImage
                   src={histoire.fondatrice.photo}
                   alt={histoire.fondatrice.alt}
@@ -23,23 +23,21 @@ export function HistoireSection() {
                   imgClassName="aspect-[158/193] object-cover object-top"
                 />
 
-                <div className="flex flex-col justify-between">
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.12em] font-medium text-[#2C4033]">
-                      {histoire.fondatrice.role}
-                    </p>
-                    <p className="mt-1.5 font-display text-2xl font-normal text-[#1E1D1A] leading-snug">
-                      {histoire.fondatrice.institut}
-                    </p>
-                  </div>
-
-                  <blockquote className="mt-5 pt-5 border-t border-[#DDD6C9] font-display italic text-lg text-[#5F5A52] leading-relaxed">
-                    {'«\u00A0'}
-                    {histoire.fondatrice.citation}
-                    {'\u00A0»'}
-                  </blockquote>
+                <div>
+                  <p className="text-xs uppercase tracking-[0.12em] font-medium text-[#2C4033]">
+                    {histoire.fondatrice.role}
+                  </p>
+                  <p className="mt-1.5 font-display text-2xl font-normal text-[#1E1D1A] leading-snug">
+                    {histoire.fondatrice.institut}
+                  </p>
                 </div>
               </div>
+
+              <blockquote className="mt-6 pt-5 border-t border-[#DDD6C9] font-display italic text-lg text-[#5F5A52] leading-relaxed">
+                {'«\u00A0'}
+                {histoire.fondatrice.citation}
+                {'\u00A0»'}
+              </blockquote>
             </div>
 
             <div className="divide-y divide-[#DDD6C9] border-t border-b border-[#DDD6C9]">
