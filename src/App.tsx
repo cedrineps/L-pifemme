@@ -18,6 +18,7 @@ import {AvisSection} from '@/src/components/AvisSection';
 import {NewsletterSection} from '@/src/components/NewsletterSection';
 import {VenirSection} from '@/src/components/VenirSection';
 import {Footer} from '@/src/components/Footer';
+import {ChatbotToast} from '@/src/components/ChatbotToast';
 
 export default function App() {
   const [momentSelection, setMomentSelection] = useState<{
@@ -69,6 +70,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <ChatbotToast />
     </div>
   );
 }
