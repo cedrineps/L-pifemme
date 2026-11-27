@@ -117,13 +117,13 @@ export const SITE_DATA = {
     ] as SocialItem[],
   },
   nav: [
-    {label: 'Histoire', ancre: 'histoire'},
     {label: 'Votre parcours', ancre: 'parcours'},
     {label: 'Diagnostic gratuit', ancre: 'diagnostic'},
     {label: 'Les soins', ancre: 'soins'},
     {label: 'Produits', ancre: 'produits'},
     {label: 'FAQ', ancre: 'faq'},
     {label: 'Avis', ancre: 'avis'},
+    {label: 'Histoire', ancre: 'histoire'},
     {label: 'Newsletter', ancre: 'newsletter'},
   ] as NavItem[],
   navCta: {
@@ -540,13 +540,14 @@ export const SITE_DATA = {
     ],
     fondatrice: {
       photo: '/assets/aistudio/Capture_d_e_cran_2025-05-13_a__12.08.22_14c662e0.png',
-      alt: "Portrait de la créatrice de L'épifemme",
+      alt: "Portrait de Cédrine Pigeon-Schneider, créatrice de L'épifemme",
+      nom: 'Cédrine Pigeon-Schneider',
       role: 'La créatrice de la marque',
       institut: "Fondatrice de L'épifemme",
       citation:
         'Je voulais un lieu bienveillant où chaque femme s’offre un moment de détente pour sa peau, sans pression esthétique ni produits génériques.',
     },
-    interviewTitre: 'Interview de la créatrice',
+    interviewTitre: 'Interview de Cédrine Pigeon-Schneider',
     interview: [
       {
         id: 'pourquoi-epifemme',

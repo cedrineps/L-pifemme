@@ -39,7 +39,6 @@ export default function App() {
 
       <main className="flex-1">
         <Hero />
-        <HistoireSection />
         <HeroIntroSection />
         <ParcoursSection
           onSelectMomentForBooking={(label) =>
@@ -60,6 +59,7 @@ export default function App() {
         />
         <FaqSection />
         <AvisSection />
+        <HistoireSection />
         <NewsletterSection />
         <VenirSection
           selectedMoment={momentSelection}

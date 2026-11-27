@@ -42,7 +42,7 @@ export function NewsletterSection() {
   return (
     <section
       id="newsletter"
-      className="py-16 lg:py-24 bg-[#FAF8F4] border-b border-[#DDD6C9]"
+      className="py-16 lg:py-24 bg-[#F2EDE4] border-b border-[#DDD6C9]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -74,7 +74,7 @@ export function NewsletterSection() {
           </div>
 
           {/* Colonne droite : carte d'inscription par e-mail */}
-          <div className="lg:col-span-6 bg-[#F2EDE4]/80 border border-[#DDD6C9] rounded-[2px] p-6 sm:p-8 lg:p-10">
+          <div className="lg:col-span-6 bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] p-6 sm:p-8 lg:p-10">
             <h3 className="font-display text-2xl sm:text-3xl font-normal text-[#1E1D1A]">
               {newsletter.formTitre}
             </h3>

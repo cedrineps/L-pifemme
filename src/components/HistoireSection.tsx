@@ -8,23 +8,23 @@ export function HistoireSection() {
   return (
     <section
       id="histoire"
-      className="py-16 lg:py-24 bg-[#F2EDE4] border-b border-[#DDD6C9]"
+      className="py-16 lg:py-24 bg-[#FAF8F4] border-b border-[#DDD6C9]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Colonne gauche : portrait de la créatrice, citation et engagements */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] p-6 sm:p-8">
-              <div>
-                <p className="text-xs uppercase tracking-[0.12em] font-medium text-[#2C4033]">
+            <div className="bg-[#F2EDE4] border border-[#DDD6C9] rounded-[2px] p-6 sm:p-8">
+              <div className="text-center">
+                <p className="text-xs sm:text-sm uppercase tracking-[0.12em] font-medium text-[#2C4033]">
                   {histoire.fondatrice.role}
                 </p>
-                <p className="mt-1.5 font-display text-2xl font-normal text-[#1E1D1A] leading-snug">
+                <p className="mt-2 font-display text-3xl sm:text-[2.1rem] font-normal text-[#1E1D1A] leading-tight">
                   {histoire.fondatrice.institut}
                 </p>
               </div>
 
-              <div className="mt-5">
+              <div className="mt-6 flex justify-center">
                 <ResilientImage
                   src={histoire.fondatrice.photo}
                   alt={histoire.fondatrice.alt}
@@ -34,7 +34,11 @@ export function HistoireSection() {
                 />
               </div>
 
-              <blockquote className="mt-6 pt-5 border-t border-[#DDD6C9] font-display italic text-lg text-[#5F5A52] leading-relaxed">
+              <p className="mt-4 font-display text-xl sm:text-2xl font-medium text-[#1E1D1A] text-center">
+                {histoire.fondatrice.nom}
+              </p>
+
+              <blockquote className="mt-5 pt-5 border-t border-[#DDD6C9] font-display italic text-lg text-[#5F5A52] leading-relaxed text-center">
                 {'«\u00A0'}
                 {histoire.fondatrice.citation}
                 {'\u00A0»'}
