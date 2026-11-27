@@ -91,7 +91,7 @@ export const SITE_DATA = {
     contact: {
       telephone: '01 35 32 55 66',
       telephoneHref: 'tel:+33135325566',
-      email: 'accueil@epifemme.com',
+      email: 'accueil@lepifemme.com',
       horaires: 'Lundi au vendredi, de 9h à 19h',
     },
   },
