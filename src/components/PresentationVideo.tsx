@@ -1,9 +1,18 @@
 import {useEffect, useRef, useState, type ChangeEvent} from 'react';
-import {Pause, Play, RotateCcw, Volume2, VolumeX} from 'lucide-react';
+import {
+  Maximize2,
+  Minimize2,
+  Pause,
+  Play,
+  RotateCcw,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import {SITE_DATA} from '@/src/data/content';
 
 interface PresentationVideoProps {
   className?: string;
+  fullBleed?: boolean;
 }
 
 function formatTime(seconds: number): string {
@@ -13,13 +22,18 @@ function formatTime(seconds: number): string {
   return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
-export function PresentationVideo({className = ''}: PresentationVideoProps) {
+export function PresentationVideo({
+  className = '',
+  fullBleed = false,
+}: PresentationVideoProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hasAttemptedAutoplayRef = useRef(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(true);
   const [hasEnded, setHasEnded] = useState(false);
   const [showEndChoices, setShowEndChoices] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [hasError, setHasError] = useState(false);
@@ -49,6 +63,17 @@ export function PresentationVideo({className = ''}: PresentationVideoProps) {
       .catch(() => {
         setIsPlaying(false);
       });
+  }, []);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
   }, []);
 
   const handleReplay = () => {
@@ -91,6 +116,35 @@ export function PresentationVideo({className = ''}: PresentationVideoProps) {
     }
   };
 
+  const toggleFullscreen = async () => {
+    const wrapper = containerRef.current;
+    const videoEl = videoRef.current as
+      | (HTMLVideoElement & {webkitEnterFullscreen?: () => void})
+      | null;
+
+    if (document.fullscreenElement) {
+      try {
+        await document.exitFullscreen();
+      } catch {
+        // ignore
+      }
+      return;
+    }
+
+    if (wrapper?.requestFullscreen) {
+      try {
+        await wrapper.requestFullscreen();
+        return;
+      } catch {
+        // fallback below
+      }
+    }
+
+    if (videoEl?.webkitEnterFullscreen) {
+      videoEl.webkitEnterFullscreen();
+    }
+  };
+
   const handleSeek = (e: ChangeEvent<HTMLInputElement>) => {
     const nextTime = Number(e.target.value);
     setCurrentTime(nextTime);
@@ -125,10 +179,22 @@ export function PresentationVideo({className = ''}: PresentationVideoProps) {
 
   const maxDuration = duration || 19.4;
 
+  const frameClass = isFullscreen
+    ? 'flex flex-col w-screen h-screen bg-[#1E1D1A]'
+    : fullBleed
+      ? 'overflow-hidden border-y border-[#DDD6C9] bg-[#1E1D1A]'
+      : 'overflow-hidden rounded-[2px] border border-[#DDD6C9] bg-[#1E1D1A]';
+
+  const stageClass = isFullscreen
+    ? 'relative w-full flex-1 min-h-0'
+    : fullBleed
+      ? 'relative w-full aspect-video sm:aspect-auto sm:h-[calc(100svh-12.5rem)] sm:min-h-[380px] sm:max-h-[820px]'
+      : 'relative aspect-video w-full';
+
   return (
     <figure className={`flex flex-col ${className}`}>
-      <div className="overflow-hidden rounded-[2px] border border-[#DDD6C9] bg-[#1E1D1A]">
-        <div className="relative aspect-video w-full">
+      <div ref={containerRef} className={frameClass}>
+        <div className={stageClass}>
           <video
             ref={videoRef}
             src="/videos/epifemme-presentation.mp4?v=15"
@@ -193,79 +259,105 @@ export function PresentationVideo({className = ''}: PresentationVideoProps) {
         </div>
 
         {/* Barre de contrôle éditoriale avec timeline interactive */}
-        <div className="bg-[#F2EDE4] border-t border-[#DDD6C9] px-3 sm:px-4 py-2 flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3.5">
-          <button
-            type="button"
-            onClick={hasEnded && !isPlaying ? handleReplay : togglePlay}
-            aria-label={
-              hasEnded && !isPlaying
-                ? 'Rejouer la vidéo'
-                : isPlaying
-                  ? 'Mettre la vidéo en pause'
-                  : 'Lire la vidéo'
-            }
-            className="inline-flex items-center justify-center min-h-[40px] min-w-[40px] px-2.5 text-[#1E1D1A] bg-[#FAF8F4] hover:border-[#2C4033] hover:text-[#2C4033] border border-[#DDD6C9] rounded-[2px] transition-colors duration-150 shrink-0 cursor-pointer"
+        <div className="bg-[#F2EDE4] border-t border-[#DDD6C9]">
+          <div
+            className={`px-3 sm:px-4 py-2 flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3.5 ${
+              fullBleed && !isFullscreen ? 'max-w-6xl mx-auto lg:px-8' : ''
+            }`}
           >
-            {hasEnded && !isPlaying ? (
-              <RotateCcw className="w-4 h-4 text-[#2C4033]" aria-hidden="true" />
-            ) : isPlaying ? (
-              <Pause className="w-4 h-4" aria-hidden="true" />
-            ) : (
-              <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={hasEnded && !isPlaying ? handleReplay : togglePlay}
+              aria-label={
+                hasEnded && !isPlaying
+                  ? 'Rejouer la vidéo'
+                  : isPlaying
+                    ? 'Mettre la vidéo en pause'
+                    : 'Lire la vidéo'
+              }
+              className="inline-flex items-center justify-center min-h-[40px] min-w-[40px] px-2.5 text-[#1E1D1A] bg-[#FAF8F4] hover:border-[#2C4033] hover:text-[#2C4033] border border-[#DDD6C9] rounded-[2px] transition-colors duration-150 shrink-0 cursor-pointer"
+            >
+              {hasEnded && !isPlaying ? (
+                <RotateCcw className="w-4 h-4 text-[#2C4033]" aria-hidden="true" />
+              ) : isPlaying ? (
+                <Pause className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+              )}
+            </button>
 
-          <div className="flex-1 min-w-[160px] flex items-center gap-2.5">
-            <span className="text-xs font-medium text-[#5F5A52] tabular-nums shrink-0 w-9 text-right">
-              {formatTime(currentTime)}
-            </span>
+            <div className="flex-1 min-w-[140px] flex items-center gap-2.5">
+              <span className="text-xs font-medium text-[#5F5A52] tabular-nums shrink-0 w-9 text-right">
+                {formatTime(currentTime)}
+              </span>
 
-            <input
-              type="range"
-              min={0}
-              max={maxDuration}
-              step={0.05}
-              value={Math.min(currentTime, maxDuration)}
-              onChange={handleSeek}
-              aria-label="Naviguer dans la timeline de la vidéo"
-              aria-valuetext={`${formatTime(currentTime)} sur ${formatTime(maxDuration)}`}
-              className="w-full h-2 rounded-[2px] bg-[#DDD6C9] cursor-pointer accent-[#2C4033] focus:outline-none"
-            />
+              <input
+                type="range"
+                min={0}
+                max={maxDuration}
+                step={0.05}
+                value={Math.min(currentTime, maxDuration)}
+                onChange={handleSeek}
+                aria-label="Naviguer dans la timeline de la vidéo"
+                aria-valuetext={`${formatTime(currentTime)} sur ${formatTime(maxDuration)}`}
+                className="w-full h-2 rounded-[2px] bg-[#DDD6C9] cursor-pointer accent-[#2C4033] focus:outline-none"
+              />
 
-            <span className="text-xs text-[#5F5A52] tabular-nums shrink-0 w-9">
-              {formatTime(maxDuration)}
-            </span>
+              <span className="text-xs text-[#5F5A52] tabular-nums shrink-0 w-9">
+                {formatTime(maxDuration)}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={toggleMute}
+              aria-pressed={!isMuted}
+              aria-label={
+                isMuted
+                  ? 'Activer le son de la vidéo'
+                  : 'Couper le son de la vidéo'
+              }
+              className="inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#1E1D1A] bg-[#FAF8F4] hover:border-[#2C4033] hover:text-[#2C4033] border border-[#2C4033]/35 rounded-[2px] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {isMuted ? (
+                <>
+                  <VolumeX className="w-4 h-4 text-[#2C4033]" aria-hidden="true" />
+                  <span>Activer le son</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-4 h-4 text-[#2C4033]" aria-hidden="true" />
+                  <span>Couper le son</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              aria-pressed={isFullscreen}
+              aria-label={
+                isFullscreen
+                  ? 'Quitter le mode plein écran'
+                  : 'Afficher la vidéo en plein écran'
+              }
+              className="inline-flex items-center justify-center min-h-[40px] min-w-[40px] px-2.5 text-[#1E1D1A] bg-[#FAF8F4] hover:border-[#2C4033] hover:text-[#2C4033] border border-[#DDD6C9] rounded-[2px] transition-colors duration-150 shrink-0 cursor-pointer"
+            >
+              {isFullscreen ? (
+                <Minimize2 className="w-4 h-4 text-[#2C4033]" aria-hidden="true" />
+              ) : (
+                <Maximize2 className="w-4 h-4 text-[#2C4033]" aria-hidden="true" />
+              )}
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={toggleMute}
-            aria-pressed={!isMuted}
-            aria-label={
-              isMuted
-                ? 'Activer le son de la vidéo'
-                : 'Couper le son de la vidéo'
-            }
-            className="inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#1E1D1A] bg-[#FAF8F4] hover:border-[#2C4033] hover:text-[#2C4033] border border-[#2C4033]/35 rounded-[2px] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {isMuted ? (
-              <>
-                <VolumeX className="w-4 h-4 text-[#2C4033]" aria-hidden="true" />
-                <span>Activer le son</span>
-              </>
-            ) : (
-              <>
-                <Volume2 className="w-4 h-4 text-[#2C4033]" aria-hidden="true" />
-                <span>Couper le son</span>
-              </>
-            )}
-          </button>
         </div>
       </div>
 
-      <figcaption className="mt-2 text-xs text-[#5F5A52] italic text-center">
-        Présentation de l’institut · 14 cours du Danube, Serris
-      </figcaption>
+      {!fullBleed && (
+        <figcaption className="mt-2 text-xs text-[#5F5A52] italic text-center">
+          Présentation de l’institut · 14 cours du Danube, Serris
+        </figcaption>
+      )}
     </figure>
   );
 }

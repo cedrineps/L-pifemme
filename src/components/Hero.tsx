@@ -6,14 +6,14 @@ export function Hero() {
   return (
     <section
       id="haut"
-      className="pt-4 pb-12 lg:pt-5 lg:pb-16 border-b border-[#DDD6C9]"
+      className="pb-12 lg:pb-16 border-b border-[#DDD6C9]"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Premier écran visible avant défilement : vidéo de présentation + partenariat Doctolib juste dessous */}
-        <PresentationVideo className="w-full max-w-[700px] xl:max-w-[760px] mx-auto" />
+      {/* Premier écran visible avant défilement : vidéo plein écran + partenariat Doctolib juste dessous */}
+      <PresentationVideo fullBleed className="w-full" />
 
-        <div className="mt-4 max-w-[700px] xl:max-w-[760px] mx-auto bg-[#F2EDE4]/85 border border-[#DDD6C9] rounded-[2px] px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="max-w-lg">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mt-4 bg-[#F2EDE4]/85 border border-[#DDD6C9] rounded-[2px] px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="max-w-xl">
             <p className="text-[11px] uppercase tracking-[0.1em] font-semibold text-[#2C4033]">
               {SITE_DATA.doctolib.titre}
             </p>
