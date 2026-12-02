@@ -115,6 +115,7 @@ export function ChatbotToast() {
 
       const response = await fetch('/api/chat', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({messages: apiMessages}),
         signal: controller.signal,
@@ -131,9 +132,20 @@ export function ChatbotToast() {
           appendChunk(data.reply);
           return;
         }
+        if (data.error) {
+          throw new Error(data.error);
+        }
+        if (
+          response.url.includes('__cookie_check') ||
+          response.status === 401 ||
+          response.status === 403
+        ) {
+          throw new Error(
+            'La discussion en ligne nécessite d’autoriser les cookies sur cette page (ou d’ouvrir le site dans un nouvel onglet). Vous pouvez aussi nous joindre au 01 35 32 55 66.'
+          );
+        }
         throw new Error(
-          data.error ||
-            'Impossible de recevoir une réponse pour le moment. Merci de réessayer.'
+          'La discussion instantanée est indisponible depuis cette adresse. Vous pouvez prendre rendez-vous dans la section « Nous trouver » ou au 01 35 32 55 66.'
         );
       }
 

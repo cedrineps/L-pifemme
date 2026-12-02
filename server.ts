@@ -345,9 +345,19 @@ async function startServer() {
     }
   });
 
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.json({ok: true});
+  });
+
+  const isTsxDev =
+    process.env.npm_lifecycle_event === 'dev' ||
+    process.execArgv.some((arg) => arg.includes('tsx'));
+  const distDir = path.resolve(__dirname, 'dist');
+  const indexHtml = path.join(distDir, 'index.html');
   const isProd =
     process.env.NODE_ENV === 'production' ||
-    process.env.npm_lifecycle_event === 'start';
+    process.env.npm_lifecycle_event === 'start' ||
+    (!isTsxDev && fs.existsSync(indexHtml));
 
   if (!isProd) {
     const {createServer: createViteServer} = await import('vite');
@@ -357,8 +367,6 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
-    const indexHtml = path.join(distDir, 'index.html');
     app.use(express.static(distDir));
     app.get('*', (_req: Request, res: Response) => {
       if (fs.existsSync(indexHtml)) {
