@@ -1,20 +1,29 @@
+import {useState} from 'react';
+import {Minus, Plus} from 'lucide-react';
 import {SITE_DATA} from '@/src/data/content';
 import {ResilientImage} from '@/src/components/ResilientImage';
 import {SocialLinks} from '@/src/components/SocialLinks';
 
 export function HistoireSection() {
   const {histoire} = SITE_DATA;
+  const [openId, setOpenId] = useState<string | null>(
+    histoire.interview[0]?.id ?? null
+  );
+
+  const toggleQuestion = (id: string) => {
+    setOpenId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <section
       id="histoire"
-      className="py-16 lg:py-24 bg-[#FAF8F4] border-b border-[#DDD6C9]"
+      className="py-12 lg:py-16 bg-[#F2EDE4] border-b border-[#DDD6C9]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Colonne gauche : portrait de la créatrice, citation et engagements */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="bg-[#F2EDE4] border border-[#DDD6C9] rounded-[2px] p-6 sm:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Colonne gauche : portrait centré de Cédrine Pigeon-Schneider et citation */}
+          <div className="lg:col-span-5">
+            <div className="bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] p-6 sm:p-8">
               <div className="text-center">
                 <p className="text-xs sm:text-sm uppercase tracking-[0.12em] font-medium text-[#2C4033]">
                   {histoire.fondatrice.role}
@@ -44,53 +53,70 @@ export function HistoireSection() {
                 {'\u00A0»'}
               </blockquote>
             </div>
-
-            <div className="divide-y divide-[#DDD6C9] border-t border-b border-[#DDD6C9]">
-              {histoire.piliers.map((pilier) => (
-                <div key={pilier.titre} className="py-4">
-                  <h3 className="font-display text-xl font-medium text-[#1E1D1A]">
-                    {pilier.titre}
-                  </h3>
-                  <p className="mt-1 text-sm text-[#5F5A52] leading-relaxed">
-                    {pilier.texte}
-                  </p>
-                </div>
-              ))}
-            </div>
           </div>
 
-          {/* Colonne droite : histoire de la marque et interview de la créatrice */}
+          {/* Colonne droite : présentation allégée et interview en accordéon */}
           <div className="lg:col-span-7">
             <p className="text-xs uppercase tracking-[0.12em] font-medium text-[#2C4033]">
               {histoire.surtitre}
             </p>
-            <h2 className="mt-2 font-display text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A] lg:whitespace-pre-line">
+            <h2 className="mt-2 font-display text-[clamp(2rem,3.4vw,2.85rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A] lg:whitespace-pre-line">
               {histoire.titre}
             </h2>
-            <p className="mt-4 text-base text-[#5F5A52] leading-relaxed">
+            <p className="mt-3 text-base text-[#5F5A52] leading-relaxed">
               {histoire.intro}
             </p>
 
-            <div className="mt-10">
-              <p className="text-xs uppercase tracking-[0.12em] font-medium text-[#5F5A52] pb-3">
+            <div className="mt-8">
+              <p className="text-xs uppercase tracking-[0.12em] font-medium text-[#5F5A52] pb-2.5">
                 {histoire.interviewTitre}
               </p>
 
               <div className="divide-y divide-[#DDD6C9] border-t border-b border-[#DDD6C9]">
-                {histoire.interview.map((item) => (
-                  <article key={item.id} className="py-6">
-                    <h3 className="font-display text-xl sm:text-2xl font-medium text-[#1E1D1A] leading-snug">
-                      {item.question}
-                    </h3>
-                    <p className="mt-2.5 text-sm sm:text-base text-[#5F5A52] leading-relaxed">
-                      {item.reponse}
-                    </p>
-                  </article>
-                ))}
+                {histoire.interview.map((item) => {
+                  const isOpen = openId === item.id;
+                  const panelId = `interview-panel-${item.id}`;
+                  return (
+                    <article key={item.id}>
+                      <h3 className="m-0">
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          onClick={() => toggleQuestion(item.id)}
+                          className="w-full py-4 text-left flex items-start justify-between gap-4 min-h-[44px] group cursor-pointer"
+                        >
+                          <span className="font-display text-xl font-medium text-[#1E1D1A] leading-snug group-hover:text-[#2C4033] transition-colors">
+                            {item.question}
+                          </span>
+                          {isOpen ? (
+                            <Minus
+                              className="w-4 h-4 text-[#2C4033] shrink-0 mt-1"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <Plus
+                              className="w-4 h-4 text-[#5F5A52] shrink-0 mt-1 group-hover:text-[#2C4033]"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </button>
+                      </h3>
+
+                      {isOpen && (
+                        <div id={panelId} className="pb-4 pr-6">
+                          <p className="text-sm sm:text-base text-[#5F5A52] leading-relaxed">
+                            {item.reponse}
+                          </p>
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-5">
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
               <a
                 href="#venir"
                 className="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-[#FAF8F4] bg-[#2C4033] rounded-[2px] hover:bg-[#213127] transition-colors duration-150 whitespace-nowrap min-h-[44px]"

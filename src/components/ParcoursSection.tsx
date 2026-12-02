@@ -31,7 +31,7 @@ export function ParcoursSection({onSelectMomentForBooking}: ParcoursSectionProps
   };
 
   return (
-    <section id="parcours" className="py-16 lg:py-24 bg-[#F2EDE4] border-b border-[#DDD6C9]">
+    <section id="parcours" className="py-12 lg:py-16 bg-[#F2EDE4] border-b border-[#DDD6C9]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <h2 className="font-display text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A] lg:whitespace-pre-line">

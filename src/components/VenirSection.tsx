@@ -115,7 +115,7 @@ export function VenirSection({
   };
 
   return (
-    <section id="venir" className="py-16 lg:py-24 bg-[#FAF8F4] border-b border-[#DDD6C9]">
+    <section id="venir" className="py-12 lg:py-16 bg-[#F2EDE4] border-b border-[#DDD6C9]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left column: Serris location & direct contact */}
@@ -220,7 +220,7 @@ export function VenirSection({
           </div>
 
           {/* Right column: Booking request sheet */}
-          <div className="lg:col-span-7 bg-[#F2EDE4]/70 border border-[#DDD6C9] rounded-[2px] p-6 sm:p-8 lg:p-10">
+          <div className="lg:col-span-7 bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] p-6 sm:p-8">
             <h3 className="font-display text-2xl sm:text-3xl font-normal text-[#1E1D1A]">
               {SITE_DATA.venir.rdvTitre}
             </h3>
@@ -388,7 +388,7 @@ export function VenirSection({
                       <optgroup label="Soins en cabine">
                         {SITE_DATA.soins.liste.map((soin) => (
                           <option key={soin.id} value={soin.titre}>
-                            {soin.titre}
+                            {soin.titre} — {soin.prix} ({soin.duree})
                           </option>
                         ))}
                       </optgroup>

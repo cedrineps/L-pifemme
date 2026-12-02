@@ -68,7 +68,7 @@ export function SocialLinks({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Suivre ${SITE_DATA.site.nom} sur ${item.nom} (${item.identifiant})`}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#1E1D1A] bg-[#F2EDE4] border border-[#DDD6C9] rounded-[2px] hover:border-[#2C4033] hover:text-[#2C4033] transition-colors duration-150 whitespace-nowrap min-h-[44px]"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#1E1D1A] bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] hover:border-[#2C4033] hover:text-[#2C4033] transition-colors duration-150 whitespace-nowrap min-h-[44px]"
             >
               <SocialGlyph id={item.id} />
               <span>{item.nom}</span>
@@ -88,7 +88,7 @@ export function SocialLinks({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Suivre ${SITE_DATA.site.nom} sur ${item.nom} (${item.identifiant})`}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#1E1D1A] bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] hover:border-[#2C4033] hover:text-[#2C4033] transition-colors duration-150 whitespace-nowrap min-h-[42px]"
+          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#1E1D1A] bg-[#F2EDE4]/70 border border-[#DDD6C9] rounded-[2px] hover:border-[#2C4033] hover:text-[#2C4033] transition-colors duration-150 whitespace-nowrap min-h-[42px]"
         >
           <SocialGlyph id={item.id} />
           <span>{item.nom}</span>

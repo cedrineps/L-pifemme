@@ -10,15 +10,13 @@ import {HistoireSection} from '@/src/components/HistoireSection';
 import {HeroIntroSection} from '@/src/components/HeroIntroSection';
 import {ParcoursSection} from '@/src/components/ParcoursSection';
 import {DiagnosticSection} from '@/src/components/DiagnosticSection';
-import {InstitutSection} from '@/src/components/InstitutSection';
-import {SoinsSection} from '@/src/components/SoinsSection';
+import {InstitutSoinsSection} from '@/src/components/InstitutSoinsSection';
 import {ProduitsSection} from '@/src/components/ProduitsSection';
 import {FaqSection} from '@/src/components/FaqSection';
 import {AvisSection} from '@/src/components/AvisSection';
 import {NewsletterSection} from '@/src/components/NewsletterSection';
 import {VenirSection} from '@/src/components/VenirSection';
 import {Footer} from '@/src/components/Footer';
-import {ChatbotToast} from '@/src/components/ChatbotToast';
 
 export default function App() {
   const [momentSelection, setMomentSelection] = useState<{
@@ -47,8 +45,7 @@ export default function App() {
           }
         />
         <DiagnosticSection />
-        <InstitutSection />
-        <SoinsSection
+        <InstitutSoinsSection
           onSelectSoinForBooking={(titre) =>
             setSoinSelection({titre, seq: Date.now()})
           }
@@ -70,7 +67,6 @@ export default function App() {
       </main>
 
       <Footer />
-      <ChatbotToast />
     </div>
   );
 }

@@ -5,28 +5,19 @@ export function AvisSection() {
   return (
     <section
       id="avis"
-      className="py-16 lg:py-24 bg-[#F2EDE4] border-b border-[#DDD6C9]"
+      className="py-12 lg:py-16 bg-[#FAF8F4] border-b border-[#DDD6C9]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A]">
-              {SITE_DATA.avis.titre}
-            </h2>
-            <p className="mt-4 text-base text-[#5F5A52] leading-relaxed">
-              {SITE_DATA.avis.intro}
-            </p>
-          </div>
-
-          <a
-            href="#venir"
-            className="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-[#2C4033] border border-[#2C4033] bg-[#FAF8F4] rounded-[2px] hover:bg-[#2C4033] hover:text-[#FAF8F4] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] w-fit"
-          >
-            Réserver mon diagnostic gratuit
-          </a>
+        <div className="max-w-2xl">
+          <h2 className="font-display text-[clamp(2rem,3.4vw,2.85rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A]">
+            {SITE_DATA.avis.titre}
+          </h2>
+          <p className="mt-3 text-base text-[#5F5A52] leading-relaxed">
+            {SITE_DATA.avis.intro}
+          </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#DDD6C9] divide-y md:divide-y-0 md:divide-x divide-[#DDD6C9]">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#DDD6C9] divide-y md:divide-y-0 md:divide-x divide-[#DDD6C9]">
           {SITE_DATA.avis.liste.map((item, idx) => (
             <article
               key={item.id}

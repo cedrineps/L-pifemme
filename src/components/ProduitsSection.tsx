@@ -1,10 +1,5 @@
 import {useState} from 'react';
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  ExternalLink,
-} from 'lucide-react';
+import {ArrowRight, ChevronLeft, ChevronRight} from 'lucide-react';
 import {SITE_DATA, type ProduitItem} from '@/src/data/content';
 import {ResilientImage} from '@/src/components/ResilientImage';
 
@@ -18,7 +13,7 @@ function VeganSealSvg() {
   return (
     <svg
       viewBox="0 0 64 64"
-      className="w-12 h-12 shrink-0 text-[#2C4033]"
+      className="w-10 h-10 shrink-0 text-[#2C4033]"
       fill="none"
       aria-hidden="true"
     >
@@ -62,7 +57,7 @@ function PetaSealSvg() {
   return (
     <svg
       viewBox="0 0 64 64"
-      className="w-12 h-12 shrink-0 text-[#2C4033]"
+      className="w-10 h-10 shrink-0 text-[#2C4033]"
       fill="none"
       aria-hidden="true"
     >
@@ -75,7 +70,6 @@ function PetaSealSvg() {
         strokeWidth="0.75"
         strokeDasharray="2 2"
       />
-      {/* Stylized rabbit ears silhouette */}
       <path
         d="M28 28c-1.5-5.5-.5-11 2-12.5 2 2 2.5 7 1.5 11.5"
         stroke="currentColor"
@@ -139,67 +133,36 @@ export function ProduitsSection({
   return (
     <section
       id="produits"
-      className="py-16 lg:py-24 bg-[#F2EDE4] border-b border-[#DDD6C9]"
+      className="py-12 lg:py-16 bg-[#FAF8F4] border-b border-[#DDD6C9]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading + Key medical guarantees */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-          <div className="lg:col-span-6">
-            <h2 className="font-display text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A]">
+        {/* En-tête allégé + labels éthiques sur une seule ligne claire */}
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-[clamp(2rem,3.4vw,2.85rem)] font-normal leading-[1.1] tracking-[-0.015em] text-[#1E1D1A]">
               {SITE_DATA.produits.titre}
             </h2>
-            <p className="mt-4 text-base text-[#5F5A52] leading-relaxed max-w-[56ch]">
+            <p className="mt-3 text-base text-[#5F5A52] leading-relaxed">
               {SITE_DATA.produits.intro}
             </p>
           </div>
 
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 border-t border-b border-[#DDD6C9] divide-y sm:divide-y-0 sm:divide-x divide-[#DDD6C9]">
-            {SITE_DATA.produits.garanties.map((g, idx) => (
-              <div
-                key={g.numero}
-                className={`py-5 ${idx === 0 ? 'sm:pr-6' : 'sm:pl-6'}`}
-              >
-                <h3 className="font-display text-lg font-medium text-[#1E1D1A]">
-                  {g.titre}
-                </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-[#5F5A52] leading-relaxed">
-                  {g.texte}
-                </p>
-              </div>
-            ))}
+          <div className="flex items-center gap-4 shrink-0">
+            <div className="flex items-center gap-2.5">
+              <VeganSealSvg />
+              <PetaSealSvg />
+            </div>
+            <div className="text-xs text-[#5F5A52] leading-snug max-w-[24ch]">
+              <p className="font-medium text-[#1E1D1A]">
+                Vegan &amp; sans tests sur les animaux
+              </p>
+              <p>Délivrés sur consultation uniquement</p>
+            </div>
           </div>
         </div>
 
-        {/* Consultation-required notice + Vegan & PETA seals */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 border-t border-b border-[#DDD6C9] py-6">
-          <div className="lg:col-span-5 flex flex-col justify-center lg:pr-6 lg:border-r lg:border-[#DDD6C9]">
-            <p className="text-xs uppercase tracking-[0.1em] font-medium text-[#2C4033]">
-              Sur consultation uniquement
-            </p>
-            <p className="mt-2 text-sm text-[#1E1D1A] leading-relaxed">
-              {SITE_DATA.produits.consultationNote}
-            </p>
-          </div>
-
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-            {SITE_DATA.produits.engagementsEthiques.map((eng) => (
-              <div key={eng.id} className="flex items-center gap-4">
-                {eng.id === 'vegan' ? <VeganSealSvg /> : <PetaSealSvg />}
-                <div>
-                  <h3 className="text-sm font-semibold text-[#1E1D1A]">
-                    {eng.titre}
-                  </h3>
-                  <p className="mt-1 text-xs text-[#5F5A52] leading-relaxed">
-                    {eng.texte}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Carousel toolbar: Editorial underline filter + Prev/Next controls */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD6C9] pb-3">
+        {/* Onglets de filtre + navigation du carrousel */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD6C9] pb-3">
           <div
             role="group"
             aria-label="Filtrer par catégorie de produit"
@@ -241,7 +204,7 @@ export function ProduitsSection({
                 type="button"
                 onClick={handlePrev}
                 aria-label="Produit précédent"
-                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[2px] border border-[#DDD6C9] bg-[#FAF8F4] text-[#1E1D1A] hover:border-[#2C4033] hover:text-[#2C4033] transition-colors duration-150 cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[2px] border border-[#DDD6C9] bg-[#F2EDE4]/60 text-[#1E1D1A] hover:border-[#2C4033] hover:text-[#2C4033] transition-colors duration-150 cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -249,7 +212,7 @@ export function ProduitsSection({
                 type="button"
                 onClick={handleNext}
                 aria-label="Produit suivant"
-                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[2px] border border-[#DDD6C9] bg-[#FAF8F4] text-[#1E1D1A] hover:border-[#2C4033] hover:text-[#2C4033] transition-colors duration-150 cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[2px] border border-[#DDD6C9] bg-[#F2EDE4]/60 text-[#1E1D1A] hover:border-[#2C4033] hover:text-[#2C4033] transition-colors duration-150 cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -257,14 +220,14 @@ export function ProduitsSection({
           </div>
         </div>
 
-        {/* Active Carousel Stage */}
+        {/* Fiche produit active */}
         {current && (
           <div
             aria-live="polite"
-            className="mt-6 bg-[#FAF8F4] border border-[#DDD6C9] rounded-[2px] overflow-hidden"
+            className="mt-6 bg-[#F2EDE4]/70 border border-[#DDD6C9] rounded-[2px] overflow-hidden"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[472px]">
-              <div className="lg:col-span-6 p-4 sm:p-6 bg-[#F2EDE4]/45 flex items-center justify-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[390px]">
+              <div className="lg:col-span-5 p-4 sm:p-6 bg-[#F2EDE4] flex items-center justify-center">
                 <div className="w-full aspect-[4/3]">
                   <ResilientImage
                     key={current.id}
@@ -276,7 +239,7 @@ export function ProduitsSection({
                 </div>
               </div>
 
-              <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+              <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
                 <div>
                   <p className="text-xs text-[#5F5A52] flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="font-medium text-[#2C4033]">
@@ -285,33 +248,23 @@ export function ProduitsSection({
                     <span aria-hidden="true">·</span>
                     <span>{current.contenance}</span>
                     <span aria-hidden="true">·</span>
-                    <span>Vegan &amp; PETA</span>
+                    <span>{current.typePeau}</span>
                   </p>
 
                   <h3 className="mt-2 font-display text-2xl sm:text-3xl font-normal text-[#1E1D1A]">
                     {current.nom}
                   </h3>
 
-                  <p className="mt-3 text-sm font-medium text-[#1E1D1A]">
-                    Type de peau :{' '}
-                    <span className="text-[#2C4033]">{current.typePeau}</span>
-                  </p>
-
-                  <p className="mt-4 text-base text-[#5F5A52] leading-relaxed">
+                  <p className="mt-3 text-base text-[#5F5A52] leading-relaxed">
                     {current.description}
                   </p>
 
-                  <div className="mt-6 pt-5 border-t border-[#DDD6C9] space-y-2">
-                    <p className="text-sm text-[#1E1D1A] leading-relaxed">
-                      {current.protocole}
-                    </p>
-                    <p className="text-xs italic text-[#5F5A52]">
-                      Vente uniquement à l’issue d’une consultation préalable selon les résultats de votre bilan.
-                    </p>
-                  </div>
+                  <p className="mt-4 pt-4 border-t border-[#DDD6C9] text-sm text-[#1E1D1A] leading-relaxed">
+                    {current.protocole}
+                  </p>
                 </div>
 
-                <div className="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                   <a
                     href="#venir"
                     onClick={() => onSelectProduitForBooking(current.nom)}
@@ -325,65 +278,6 @@ export function ProduitsSection({
             </div>
           </div>
         )}
-
-        {/* Quick-select selector strip showing each skin type without mechanical 01..07 numbering */}
-        <div
-          className={`mt-4 grid gap-3 ${
-            items.length === 2
-              ? 'grid-cols-1 sm:grid-cols-2'
-              : items.length === 3
-                ? 'grid-cols-1 sm:grid-cols-3'
-                : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'
-          }`}
-        >
-          {items.map((item, idx) => {
-            const isSelected = idx === safeIndex;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                className={`text-left p-3.5 rounded-[2px] border transition-colors duration-150 cursor-pointer min-h-[44px] ${
-                  isSelected
-                    ? 'bg-[#FAF8F4] border-[#2C4033]'
-                    : 'bg-[#FAF8F4]/55 border-[#DDD6C9] hover:bg-[#FAF8F4]'
-                }`}
-              >
-                <p className="text-xs text-[#5F5A52] truncate">
-                  {item.typePeau}
-                </p>
-                <p className="mt-1 text-sm font-medium text-[#1E1D1A] truncate">
-                  {item.nom}
-                </p>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Doctolib partnership editorial strip */}
-        <div className="mt-12 pt-8 border-t border-[#DDD6C9] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="text-xs uppercase tracking-[0.1em] font-medium text-[#2C4033]">
-              Coordination médicale &amp; suivi
-            </p>
-            <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-normal text-[#1E1D1A]">
-              {SITE_DATA.doctolib.titre}
-            </h3>
-            <p className="mt-2 text-sm sm:text-base text-[#5F5A52] leading-relaxed">
-              {SITE_DATA.doctolib.texte}
-            </p>
-          </div>
-
-          <a
-            href={SITE_DATA.doctolib.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#2C4033] border border-[#2C4033] bg-[#FAF8F4] rounded-[2px] hover:bg-[#2C4033] hover:text-[#FAF8F4] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] w-fit"
-          >
-            <span>{SITE_DATA.doctolib.ctaLabel}</span>
-            <ExternalLink className="w-4 h-4" aria-hidden="true" />
-          </a>
-        </div>
       </div>
     </section>
   );

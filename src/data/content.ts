@@ -41,6 +41,8 @@ export interface SoinItem {
   id: string;
   titre: string;
   texte: string;
+  prix: string;
+  duree: string;
 }
 
 export interface ProduitItem {
@@ -117,12 +119,9 @@ export const SITE_DATA = {
     ] as SocialItem[],
   },
   nav: [
-    {label: 'Votre parcours', ancre: 'parcours'},
-    {label: 'Diagnostic gratuit', ancre: 'diagnostic'},
-    {label: 'Les soins', ancre: 'soins'},
+    {label: 'Parcours', ancre: 'parcours'},
+    {label: 'Diagnostic & soins', ancre: 'diagnostic'},
     {label: 'Produits', ancre: 'produits'},
-    {label: 'FAQ', ancre: 'faq'},
-    {label: 'Avis', ancre: 'avis'},
     {label: 'Histoire', ancre: 'histoire'},
     {label: 'Newsletter', ancre: 'newsletter'},
   ] as NavItem[],
@@ -274,25 +273,33 @@ export const SITE_DATA = {
         id: 'soin-personnalise',
         titre: 'Soin visage personnalisé',
         texte: 'Choisi selon votre type de peau et votre moment de vie.',
+        prix: '39 €',
+        duree: '45 min',
       },
       {
         id: 'soin-imperfections',
         titre: 'Soin peau à imperfections',
         texte: 'Pour assainir et apaiser, de l’adolescence à l’âge adulte.',
+        prix: '35 €',
+        duree: '45 min',
       },
       {
         id: 'soin-grossesse',
         titre: 'Soin grossesse',
         texte: 'Un soin hydratant et réconfortant, adapté à cette période.',
+        prix: '42 €',
+        duree: '50 min',
       },
       {
         id: 'soin-mature',
         titre: 'Soin confort peau mature',
         texte: 'Nutrition et douceur pour les peaux qui se transforment.',
+        prix: '45 €',
+        duree: '50 min',
       },
     ] as SoinItem[],
     tarifsInfo:
-      'Les prestations et tarifs détaillés sont précisés lors de votre diagnostic gratuit ou à l’accueil de l’institut.',
+      'Tarifs accessibles et transparents, après votre diagnostic initial offert et sans aucune obligation.',
   },
   produits: {
     titre: 'Huiles, crèmes et compléments alimentaires L’épifemme',

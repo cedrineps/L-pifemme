@@ -14,7 +14,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="py-16 lg:py-24 bg-[#FAF8F4] border-b border-[#DDD6C9]"
+      className="py-12 lg:py-16 bg-[#F2EDE4] border-b border-[#DDD6C9]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
